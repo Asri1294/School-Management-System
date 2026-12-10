@@ -13,13 +13,13 @@ return new class extends Migration
     {
         Schema::create('tbl_students', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('user_id')->nullable()
+            $table->foreignId('user_id')->nullable()->unique()
                 ->constrained('tbl_users')->nullOnDelete();
             $table->foreignId('class_id')
                 ->constrained('tbl_classes')->restrictOnDelete();
             $table->string('nis', 20)->unique();
             $table->string('full_name', 100);
-            $table->date('date_of_birth');
+            $table->date('date_of_birth')->nullable();
             $table->enum('status', ['active', 'transferred'])->default('active');
             $table->string('photo')->nullable();
             $table->boolean('archived')->default(false);

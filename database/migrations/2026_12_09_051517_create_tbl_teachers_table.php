@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('tbl_teachers', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('user_id')->nullable()
+            $table->foreignId('user_id')->nullable()->unique()
                 ->constrained('tbl_users')->nullOnDelete();
             $table->foreignId('subject_id')
                 ->constrained('tbl_subjects')->restrictOnDelete();
