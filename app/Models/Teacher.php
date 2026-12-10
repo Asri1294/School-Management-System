@@ -4,13 +4,14 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class Teacher extends Model
 {
-     protected $table = 'tbl_teachers';
+    protected $table = 'tbl_teachers';
 
     protected $fillable = [
-        'user_id', 'subject_id', 'nip', 'full_name', 'phone', 'archived',
+        'user_id', 'nip', 'full_name', 'phone', 'archived',
     ];
 
     protected function casts(): array
@@ -18,9 +19,11 @@ class Teacher extends Model
         return ['archived' => 'boolean'];
     }
 
-    public function subject(): BelongsTo
+    public function subjects(): BelongsToMany
     {
-        return $this->belongsTo(Subject::class, 'subject_id');
+        return $this->belongsToMany(
+            Subject::class, 'tbl_teacher_subjects', 'teacher_id', 'subject_id'
+        )->withTimestamps();
     }
 
     public function user(): BelongsTo
