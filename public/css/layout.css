@@ -1,0 +1,104 @@
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 240px;
+    background: #1e3a8a;
+    color: #ffffff;
+    overflow-y: auto;
+}
+
+.sidebar-brand {
+    padding: 20px;
+    font-size: 18px;
+    font-weight: 700;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 20px;
+    color: #dbeafe;
+    text-decoration: none;
+    font-size: 15px;
+}
+
+.menu-item svg {
+    flex-shrink: 0;
+}
+
+.menu-item:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.menu-item.aktif {
+    background: #2563eb;
+    color: #ffffff;
+}
+
+.konten-utama {
+    margin-left: 240px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 8px;
+    height: 56px;
+    padding: 0 20px;
+    background: #ffffff;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.topbar form {
+    margin: 0;
+}
+
+.ikon-tombol {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: #374151;
+    cursor: pointer;
+}
+
+.ikon-tombol:hover {
+    background: #eff6ff;
+    color: #2563eb;
+}
+
+.isi-halaman {
+    padding: 24px;
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        width: 64px;
+    }
+
+    .sidebar-brand {
+        display: none;
+    }
+
+    .menu-item {
+        justify-content: center;
+        padding: 14px 0;
+    }
+
+    .menu-item span {
+        display: none;
+    }
+
+    .konten-utama {
+        margin-left: 64px;
+    }
+}

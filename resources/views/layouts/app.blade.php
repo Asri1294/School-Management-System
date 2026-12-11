@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>@yield('title') - Sistem Manajemen Sekolah</title>
+    <link rel="stylesheet" href="{{ asset('css/layout.css') }}">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="sidebar-brand">Sekolah SD</div>
+
+        <nav>
+            <a href="{{ route('dashboard') }}"
+               class="menu-item {{ request()->routeIs('dashboard') ? 'aktif' : '' }}">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 11l9-8 9 8"/>
+                    <path d="M5 10v10h14V10"/>
+                </svg>
+                <span>Dashboard</span>
+            </a>
+
+            @if (in_array(auth()->user()->role, ['admin', 'teacher']))
+                <a href="#" class="menu-item">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="8" r="4"/>
+                        <path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>
+                    </svg>
+                    <span>Siswa</span>
+                </a>
+
+                <a href="#" class="menu-item">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="4" width="18" height="12" rx="1"/>
+                        <path d="M8 20h8M12 16v4"/>
+                    </svg>
+                    <span>Guru</span>
+                </a>
+
+                <a href="#" class="menu-item">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 21h18"/>
+                        <path d="M5 21V7l7-4 7 4v14"/>
+                        <path d="M10 21v-6h4v6"/>
+                    </svg>
+                    <span>Kelas</span>
+                </a>
+
+                <a href="#" class="menu-item">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/>
+                        <path d="M4 21V5"/>
+                    </svg>
+                    <span>Mata Pelajaran</span>
+                </a>
+            @endif
+        </nav>
+    </aside>
+
+    <div class="konten-utama">
+        <header class="topbar">
+            <a href="#" class="ikon-tombol" title="Profil Saya">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="8" r="4"/>
+                    <path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>
+                </svg>
+            </a>
+
+            <form action="{{ route('logout') }}" method="POST">
+                @csrf
+                <button type="submit" class="ikon-tombol" title="Keluar">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                        <path d="M16 17l5-5-5-5"/>
+                        <path d="M21 12H9"/>
+                    </svg>
+                </button>
+            </form>
+        </header>
+
+        <main class="isi-halaman">
+            @yield('content')
+        </main>
+    </div>
+
+</body>
+</html>
