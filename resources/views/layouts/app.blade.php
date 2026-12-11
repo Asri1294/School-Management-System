@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title') - Sistem Manajemen Sekolah</title>
+    <link rel="stylesheet" href="{{ asset('css/main-style.css') }}">
     <link rel="stylesheet" href="{{ asset('css/layout.css') }}">
 </head>
 <body>
@@ -32,8 +33,8 @@
 
                 <a href="#" class="menu-item">
                     <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <rect x="3" y="4" width="18" height="12" rx="1"/>
-                        <path d="M8 20h8M12 16v4"/>
+                        <path d="M2 9l10-5 10 5-10 5z"/>
+                        <path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/>
                     </svg>
                     <span>Guru</span>
                 </a>
