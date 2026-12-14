@@ -23,7 +23,7 @@
             </a>
 
             @if (in_array(auth()->user()->role, ['admin', 'teacher']))
-                <a href="#" class="menu-item">
+                <a href="{{ route('students.index') }}" class="menu-item {{ request()->routeIs('students.*') ? 'aktif' : '' }}">
                     <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <circle cx="12" cy="8" r="4"/>
                         <path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>

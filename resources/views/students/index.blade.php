@@ -1,0 +1,41 @@
+@extends('layouts.app')
+
+@section('title', 'Daftar Siswa')
+
+@section('content')
+    <div class="temp-card">
+        <h1>Daftar Siswa</h1>
+        <p>Total: {{ $students->count() }} siswa</p>
+
+        <div class="tabel-bungkus">
+            <table class="tabel-data">
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>NIS</th>
+                        <th>Nama Lengkap</th>
+                        <th>Kelas</th>
+                        <th>Tanggal Lahir</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @forelse ($students as $student)
+                        <tr>
+                            <td>{{ $loop->iteration }}</td>
+                            <td>{{ $student->nis }}</td>
+                            <td>{{ $student->full_name }}</td>
+                            <td>{{ $student->class_name }}</td>
+                            <td>{{ $student->date_of_birth?->translatedFormat('j M Y') }}</td>
+                            <td>{{ $student->status === 'active' ? 'Aktif' : 'Pindah' }}</td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="6">Belum ada data siswa.</td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+    </div>
+@endsection

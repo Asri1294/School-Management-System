@@ -102,3 +102,29 @@
         margin-left: 64px;
     }
 }
+
+.tabel-bungkus {
+    overflow-x: auto;
+}
+
+.tabel-data {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.tabel-data th,
+.tabel-data td {
+    padding: 10px 12px;
+    text-align: left;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.tabel-data th {
+    background: #eff6ff;
+    color: #1e3a8a;
+}
+
+.tabel-data tbody tr:hover {
+    background: #f9fafb;
+}
