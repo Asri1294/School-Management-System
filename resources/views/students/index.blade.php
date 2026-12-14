@@ -4,7 +4,7 @@
 
 @section('content')
     <div class="temp-card">
-        <h1>Daftar Siswa</h1>
+        <h1 class="judul-halaman">Daftar Siswa</h1>
         <p>Total: {{ $students->count() }} siswa</p>
 
         <div class="tabel-bungkus">

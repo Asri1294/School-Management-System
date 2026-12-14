@@ -105,6 +105,7 @@
 
 .tabel-bungkus {
     overflow-x: auto;
+    margin-top: 16px;
 }
 
 .tabel-data {
@@ -127,4 +128,10 @@
 
 .tabel-data tbody tr:hover {
     background: #f9fafb;
+}
+
+.temp-card .judul-halaman {
+    margin: 0 0 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #e5e7eb;
 }
