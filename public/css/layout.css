@@ -199,6 +199,21 @@
     .form-dua-kolom { grid-template-columns: 1fr; }
 }
 
-.tombol-ubah { color: #1e3a8a; text-decoration: none; font-weight: 600; }
-.tombol-ubah:hover { text-decoration: underline; }
+.aksi-grup { display: flex; gap: 8px; align-items: center; }
+.aksi-grup form { margin: 0; }
+.tombol-ubah, .tombol-hapus {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    font-family: inherit;
+    line-height: 1.4;
+    text-decoration: none;
+    cursor: pointer;
+}
+.tombol-ubah { background: #dbeafe; color: #1d4ed8; border: 1px solid #93c5fd; }
+.tombol-ubah:hover { background: #bfdbfe; }
+.tombol-hapus { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }
+.tombol-hapus:hover { background: #fecaca; }
 

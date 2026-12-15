@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Student;
 use App\Models\SchoolClass;
+use App\Models\User;
 use Illuminate\Validation\Rule;
 use Illuminate\Http\Request;
 
@@ -90,5 +91,17 @@ class StudentController extends Controller
 
         return redirect()->route('students.index')
             ->with('success', 'Data siswa berhasil diperbarui.');
+    }
+
+    public function destroy(Student $student)
+    {
+        $student->update(['archived' => true]);
+
+        if ($student->user_id) {
+            User::where('id', $student->user_id)->update(['archived' => true]);
+        }
+
+        return redirect()->route('students.index')
+            ->with('success', 'Data siswa berhasil dihapus.');
     }
 }
