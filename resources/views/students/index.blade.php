@@ -28,7 +28,7 @@
                         <th>Tanggal Lahir</th>
                         <th>Status</th>
                     @if (auth()->user()->role === 'admin')
-                        <th>Aksi</th>
+                        <th class="kolom-aksi">Aksi</th>
                     @endif
                     </tr>
                 </thead>
@@ -42,7 +42,7 @@
                             <td>{{ $student->date_of_birth?->translatedFormat('j M Y') }}</td>
                             <td>{{ $student->status === 'active' ? 'Aktif' : 'Pindah' }}</td>
                             @if (auth()->user()->role === 'admin')
-                                <td>
+                                <td class="kolom-aksi">
                                     <div class="aksi-grup">
                                         <a href="{{ route('students.edit', $student->id) }}" class="tombol-ubah">Ubah</a>
                                         <form action="{{ route('students.destroy', $student->id) }}" method="POST"
