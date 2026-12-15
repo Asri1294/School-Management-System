@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Student;
+use App\Models\SchoolClass;
 use Illuminate\Http\Request;
 
 class StudentController extends Controller
@@ -17,5 +18,39 @@ class StudentController extends Controller
             ->get();
 
         return view('students.index', compact('students'));
+    }
+
+    public function create()
+    {
+        $classes = SchoolClass::where('archived', 0)
+            ->orderBy('name')
+            ->get();
+
+        return view('students.add', compact('classes'));
+    }
+
+    public function store(Request $request)
+    {
+        $validated = $request->validate([
+            'nis' => ['required', 'digits:4', 'unique:tbl_students,nis'],
+            'full_name' => ['required', 'string', 'max:100'],
+            'class_id' => ['required', 'exists:tbl_classes,id'],
+            'date_of_birth' => ['nullable', 'date', 'before:today'],
+        ], [
+            'nis.required' => 'NIS wajib diisi.',
+            'nis.digits' => 'NIS harus terdiri dari 4 angka.',
+            'nis.unique' => 'NIS ini sudah dipakai siswa lain.',
+            'full_name.required' => 'Nama lengkap wajib diisi.',
+            'full_name.max' => 'Nama lengkap maksimal 100 karakter.',
+            'class_id.required' => 'Kelas wajib dipilih.',
+            'class_id.exists' => 'Kelas yang dipilih tidak valid.',
+            'date_of_birth.date' => 'Tanggal lahir tidak valid.',
+            'date_of_birth.before' => 'Tanggal lahir harus sebelum hari ini.',
+        ]);
+
+        Student::create($validated);
+
+        return redirect()->route('students.index')
+            ->with('success', 'Data siswa berhasil ditambahkan.');
     }
 }

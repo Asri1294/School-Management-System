@@ -1,0 +1,61 @@
+@extends('layouts.app')
+
+@section('title', 'Tambah Siswa')
+
+@section('content')
+    <div class="temp-card">
+        <h1 class="judul-halaman">Tambah Siswa</h1>
+        <p><span class="form-wajib">*</span> wajib diisi</p>
+
+        <form action="{{ route('students.store') }}" method="POST">
+            @csrf
+
+            <div class="form-baris">
+                <label for="nis">NIS <span class="form-wajib">*</span></label>
+                <input type="text" id="nis" name="nis" class="form-input"
+                    value="{{ old('nis') }}" placeholder="Contoh: 2601" maxlength="4" autofocus>
+                @error('nis')
+                    <div class="form-error">{{ $message }}</div>
+                @enderror
+            </div>
+
+            <div class="form-baris">
+                <label for="full_name">Nama Lengkap <span class="form-wajib">*</span></label>
+                <input type="text" id="full_name" name="full_name" class="form-input"
+                    value="{{ old('full_name') }}" placeholder="Ketik nama lengkap siswa">
+                @error('full_name')
+                    <div class="form-error">{{ $message }}</div>
+                @enderror
+            </div>
+
+            <div class="form-baris">
+                <label for="class_id">Kelas <span class="form-wajib">*</span></label>
+                <select id="class_id" name="class_id" class="form-input">
+                    <option value="">-- Pilih kelas --</option>
+                    @foreach ($classes as $class)
+                        <option value="{{ $class->id }}" {{ old('class_id') == $class->id ? 'selected' : '' }}>
+                            {{ $class->name }} ({{ $class->academic_year }})
+                        </option>
+                    @endforeach
+                </select>
+                @error('class_id')
+                    <div class="form-error">{{ $message }}</div>
+                @enderror
+            </div>
+
+            <div class="form-baris">
+                <label for="date_of_birth">Tanggal Lahir</label>
+                <input type="date" id="date_of_birth" name="date_of_birth" class="form-input"
+                    value="{{ old('date_of_birth') }}">
+                @error('date_of_birth')
+                    <div class="form-error">{{ $message }}</div>
+                @enderror
+            </div>
+
+            <div class="form-aksi">
+                <button type="submit" class="tombol-utama">Simpan</button>
+                <a href="{{ route('students.index') }}" class="tombol-batal">Batal</a>
+            </div>
+        </form>
+    </div>
+@endsection
