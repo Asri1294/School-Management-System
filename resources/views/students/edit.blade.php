@@ -55,11 +55,6 @@
                 @enderror
             </div>
 
-            <div class="form-aksi">
-                <button type="submit" class="tombol-utama">Simpan Perubahan</button>
-                <a href="{{ route('students.index') }}" class="tombol-batal">Batal</a>
-            </div>
-
             <div class="form-baris">
                 <label for="status">Status <span class="form-wajib">*</span></label>
                 <select id="status" name="status" class="form-input">
@@ -69,6 +64,11 @@
                 @error('status')
                     <div class="form-error">{{ $message }}</div>
                 @enderror
+            </div>
+
+            <div class="form-aksi">
+                <button type="submit" class="tombol-utama">Simpan Perubahan</button>
+                <a href="{{ route('students.index') }}" class="tombol-batal">Batal</a>
             </div>
         </form>
     </div>
