@@ -198,3 +198,7 @@
 @media (max-width: 600px) {
     .form-dua-kolom { grid-template-columns: 1fr; }
 }
+
+.tombol-ubah { color: #1e3a8a; text-decoration: none; font-weight: 600; }
+.tombol-ubah:hover { text-decoration: underline; }
+

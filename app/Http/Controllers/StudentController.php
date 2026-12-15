@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Student;
 use App\Models\SchoolClass;
+use Illuminate\Validation\Rule;
 use Illuminate\Http\Request;
 
 class StudentController extends Controller
@@ -52,5 +53,42 @@ class StudentController extends Controller
 
         return redirect()->route('students.index')
             ->with('success', 'Data siswa berhasil ditambahkan.');
+    }
+
+        public function edit(Student $student)
+    {
+        $classes = SchoolClass::where('archived', 0)
+            ->orderBy('name')
+            ->get();
+
+        return view('students.edit', compact('student', 'classes'));
+    }
+
+    public function update(Request $request, Student $student)
+    {
+        $validated = $request->validate([
+            'nis' => ['required', 'digits:4', Rule::unique('tbl_students', 'nis')->ignore($student->id)],
+            'full_name' => ['required', 'string', 'max:100'],
+            'class_id' => ['required', 'exists:tbl_classes,id'],
+            'date_of_birth' => ['nullable', 'date', 'before:today'],
+            'status' => ['required', Rule::in(['active', 'transferred'])],
+        ], [
+            'nis.required' => 'NIS wajib diisi.',
+            'nis.digits' => 'NIS harus terdiri dari 4 angka.',
+            'nis.unique' => 'NIS ini sudah dipakai siswa lain.',
+            'full_name.required' => 'Nama lengkap wajib diisi.',
+            'full_name.max' => 'Nama lengkap maksimal 100 karakter.',
+            'class_id.required' => 'Kelas wajib dipilih.',
+            'class_id.exists' => 'Kelas yang dipilih tidak valid.',
+            'date_of_birth.date' => 'Tanggal lahir tidak valid.',
+            'date_of_birth.before' => 'Tanggal lahir harus sebelum hari ini.',
+            'status.required' => 'Status wajib dipilih.',
+            'status.in' => 'Status yang dipilih tidak valid.',
+        ]);
+
+        $student->update($validated);
+
+        return redirect()->route('students.index')
+            ->with('success', 'Data siswa berhasil diperbarui.');
     }
 }
