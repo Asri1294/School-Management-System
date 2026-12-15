@@ -3,27 +3,19 @@
 @section('title', 'Tambah Siswa')
 
 @section('content')
-    <div class="temp-card">
+    <div class="temp-card kartu-form">
         <h1 class="judul-halaman">Tambah Siswa</h1>
-        <p><span class="form-wajib">*</span> wajib diisi</p>
+        <p class="catatan-form"><span class="form-wajib">*</span> wajib diisi</p>
 
         <form action="{{ route('students.store') }}" method="POST">
             @csrf
 
+            <div class="form-dua-kolom">
             <div class="form-baris">
                 <label for="nis">NIS <span class="form-wajib">*</span></label>
                 <input type="text" id="nis" name="nis" class="form-input"
                     value="{{ old('nis') }}" placeholder="Contoh: 2601" maxlength="4" autofocus>
                 @error('nis')
-                    <div class="form-error">{{ $message }}</div>
-                @enderror
-            </div>
-
-            <div class="form-baris">
-                <label for="full_name">Nama Lengkap <span class="form-wajib">*</span></label>
-                <input type="text" id="full_name" name="full_name" class="form-input"
-                    value="{{ old('full_name') }}" placeholder="Ketik nama lengkap siswa">
-                @error('full_name')
                     <div class="form-error">{{ $message }}</div>
                 @enderror
             </div>
@@ -39,6 +31,16 @@
                     @endforeach
                 </select>
                 @error('class_id')
+                    <div class="form-error">{{ $message }}</div>
+                @enderror
+            </div>
+            </div>
+
+            <div class="form-baris">
+                <label for="full_name">Nama Lengkap <span class="form-wajib">*</span></label>
+                <input type="text" id="full_name" name="full_name" class="form-input"
+                    value="{{ old('full_name') }}" placeholder="Ketik nama lengkap siswa">
+                @error('full_name')
                     <div class="form-error">{{ $message }}</div>
                 @enderror
             </div>

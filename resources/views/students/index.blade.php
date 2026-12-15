@@ -5,14 +5,17 @@
 @section('content')
     <div class="temp-card">
         <h1 class="judul-halaman">Daftar Siswa</h1>
-        <p>Total: {{ $students->count() }} siswa</p>
         @if (session('success'))
             <div class="pesan-sukses">{{ session('success') }}</div>
         @endif
 
-        @if (auth()->user()->role === 'admin')
-            <a href="{{ route('students.create') }}" class="tombol-tambah">+ Tambah Siswa</a>
-        @endif
+        <div class="bar-alat">
+            <span class="total-data">Total: {{ $students->count() }} siswa</span>
+
+            @if (auth()->user()->role === 'admin')
+                <a href="{{ route('students.create') }}" class="tombol-tambah">+ Tambah Siswa</a>
+            @endif
+        </div>
 
         <div class="tabel-bungkus">
             <table class="tabel-data">

@@ -133,7 +133,7 @@
 .temp-card .judul-halaman {
     margin: 0 0 12px;
     padding-bottom: 12px;
-    border-bottom: 1px solid #e5e7eb;
+    border-bottom: 1px solid #d1d5db;
 }
 
 .form-baris { margin-bottom: 16px; }
@@ -170,10 +170,31 @@
 }
 .tombol-tambah {
     display: inline-block;
-    margin: 8px 0;
+    margin: 0;
     padding: 8px 16px;
     background: #1e3a8a;
     color: #fff;
     border-radius: 6px;
     text-decoration: none;
+}
+
+.bar-alat {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 12px;
+}
+.total-data { font-size: 14px; color: #4b5563; }
+
+.kartu-form { max-width: 640px; margin: 0 auto; }
+.kartu-form .form-input { max-width: 100%; }
+.catatan-form { font-size: 13px; color: #6b7280; margin: 0 0 16px; }
+.form-dua-kolom {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 16px;
+}
+@media (max-width: 600px) {
+    .form-dua-kolom { grid-template-columns: 1fr; }
 }
