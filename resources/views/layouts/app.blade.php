@@ -31,7 +31,7 @@
                     <span>Siswa</span>
                 </a>
 
-                <a href="#" class="menu-item">
+                <a href="{{ route('teachers.index') }}" class="menu-item {{ request()->routeIs('teachers.*') ? 'aktif' : '' }}">
                     <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M2 9l10-5 10 5-10 5z"/>
                         <path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/>

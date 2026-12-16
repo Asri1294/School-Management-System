@@ -5,6 +5,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\StudentController;
 use App\Http\Controllers\SubjectController;
 use App\Http\Controllers\ClassController;
+use App\Http\Controllers\TeacherController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
@@ -26,6 +27,7 @@ Route::middleware('auth')->group(function () {
         Route::get('/students', [StudentController::class, 'index'])->name('students.index');
         Route::get('/subjects', [SubjectController::class, 'index'])->name('subjects.index');
         Route::get('/classes', [ClassController::class, 'index'])->name('classes.index');
+        Route::get('/teachers', [TeacherController::class, 'index'])->name('teachers.index');
     });
     Route::middleware('role:admin')->group(function () {
         Route::get('/students/create', [StudentController::class, 'create'])->name('students.create');
