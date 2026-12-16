@@ -22,6 +22,16 @@ class DashboardController extends Controller
             ];
         }
 
-        return view('dashboard.index', compact('summary'));
+                $student = null;
+
+        if (auth()->user()->role === 'student') {
+            $student = Student::join('tbl_classes', 'tbl_students.class_id', '=', 'tbl_classes.id')
+                ->where('tbl_students.user_id', auth()->id())
+                ->where('tbl_students.archived', 0)
+                ->select('tbl_students.*', 'tbl_classes.name as class_name', 'tbl_classes.academic_year')
+                ->first();
+        }
+
+        return view('dashboard.index', compact('summary', 'student'));
     }
 }

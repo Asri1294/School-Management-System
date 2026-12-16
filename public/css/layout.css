@@ -227,3 +227,22 @@
     border-radius: 6px;
     margin-bottom: 16px;
 }
+
+.data-diri {
+    border-collapse: collapse;
+    width: 100%;
+    margin-top: 8px;
+}
+
+.data-diri th,
+.data-diri td {
+    text-align: left;
+    padding: 10px 12px;
+    border-bottom: 1px solid #d1d5db;
+}
+
+.data-diri th {
+    width: 40%;
+    color: #4b5563;
+}
+
