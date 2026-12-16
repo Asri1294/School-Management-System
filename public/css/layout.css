@@ -264,3 +264,6 @@
     font-weight: 600;
 }
 
+.tombol-tambah { background: #2563eb; }
+.tombol-tambah:hover { background: #1d4ed8; }
+
