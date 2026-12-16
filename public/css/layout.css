@@ -218,3 +218,12 @@
 .tombol-hapus:hover { background: #fecaca; }
 
 .tabel-data .kolom-aksi { text-align: center; }
+
+.pesan-galat {
+    background: #fee2e2;
+    color: #b91c1c;
+    border: 1px solid #fca5a5;
+    padding: 10px 14px;
+    border-radius: 6px;
+    margin-bottom: 16px;
+}
