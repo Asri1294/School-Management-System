@@ -61,6 +61,10 @@
 
     <div class="konten-utama">
         <header class="topbar">
+            <div class="info-pengguna">
+                <span>{{ auth()->user()->name }}</span>
+                <span class="label-peran">{{ ['admin' => 'Admin', 'teacher' => 'Guru', 'student' => 'Siswa'][auth()->user()->role] }}</span>
+            </div>
             <a href="#" class="ikon-tombol" title="Profil Saya">
                 <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <circle cx="12" cy="8" r="4"/>
