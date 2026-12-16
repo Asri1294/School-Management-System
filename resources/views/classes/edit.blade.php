@@ -1,0 +1,38 @@
+@extends('layouts.app')
+
+@section('title', 'Ubah Kelas')
+
+@section('content')
+    <div class="temp-card kartu-form">
+        <h1 class="judul-halaman">Ubah Kelas</h1>
+        <p class="catatan-form"><span class="form-wajib">*</span> wajib diisi</p>
+
+        <form action="{{ route('classes.update', $schoolClass) }}" method="POST">
+            @csrf
+            @method('PUT')
+
+            <div class="form-baris">
+                <label for="name">Nama Kelas <span class="form-wajib">*</span></label>
+                <input type="text" id="name" name="name" class="form-input"
+                    value="{{ old('name', $schoolClass->name) }}" placeholder="Contoh: Kelas 1" maxlength="50" autofocus>
+                @error('name')
+                    <div class="form-error">{{ $message }}</div>
+                @enderror
+            </div>
+
+            <div class="form-baris">
+                <label for="academic_year">Tahun Ajaran <span class="form-wajib">*</span></label>
+                <input type="text" id="academic_year" name="academic_year" class="form-input"
+                    value="{{ old('academic_year', $schoolClass->academic_year) }}" placeholder="Contoh: 2026/2027" maxlength="9">
+                @error('academic_year')
+                    <div class="form-error">{{ $message }}</div>
+                @enderror
+            </div>
+
+            <div class="form-aksi">
+                <button type="submit" class="tombol-utama">Simpan Perubahan</button>
+                <a href="{{ route('classes.index') }}" class="tombol-batal">Batal</a>
+            </div>
+        </form>
+    </div>
+@endsection

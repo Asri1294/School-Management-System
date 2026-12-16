@@ -39,7 +39,7 @@
                     <span>Guru</span>
                 </a>
 
-                <a href="#" class="menu-item">
+                <a href="{{ route('classes.index') }}" class="menu-item {{ request()->routeIs('classes.*') ? 'aktif' : '' }}">
                     <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M3 21h18"/>
                         <path d="M5 21V7l7-4 7 4v14"/>

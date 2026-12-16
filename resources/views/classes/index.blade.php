@@ -1,0 +1,66 @@
+@extends('layouts.app')
+
+@section('title', 'Daftar Kelas')
+
+@section('content')
+    <div class="temp-card">
+        <h1 class="judul-halaman">Daftar Kelas</h1>
+        @if (session('success'))
+            <div class="pesan-sukses">{{ session('success') }}</div>
+        @endif
+        @if (session('error'))
+            <div class="pesan-galat">{{ session('error') }}</div>
+        @endif
+
+        <div class="bar-alat">
+            <span class="total-data">Total: {{ $classes->count() }} kelas</span>
+
+            @if (auth()->user()->role === 'admin')
+                <a href="{{ route('classes.create') }}" class="tombol-tambah">+ Tambah Kelas</a>
+            @endif
+        </div>
+
+        <div class="tabel-bungkus">
+            <table class="tabel-data">
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Nama Kelas</th>
+                        <th>Tahun Ajaran</th>
+                        <th>Jumlah Siswa</th>
+                        @if (auth()->user()->role === 'admin')
+                            <th class="kolom-aksi">Aksi</th>
+                        @endif
+                    </tr>
+                </thead>
+                <tbody>
+                    @forelse ($classes as $class)
+                        <tr>
+                            <td>{{ $loop->iteration }}</td>
+                            <td>{{ $class->name }}</td>
+                            <td>{{ $class->academic_year }}</td>
+                            <td>{{ $class->student_count }}</td>
+                            @if (auth()->user()->role === 'admin')
+                                <td class="kolom-aksi">
+                                    <div class="aksi-grup">
+                                        <a href="{{ route('classes.edit', $class->id) }}" class="tombol-ubah">Ubah</a>
+                                        <form action="{{ route('classes.destroy', $class->id) }}" method="POST"
+                                            onsubmit="return confirm('Yakin ingin menghapus kelas ini?')">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="tombol-hapus">Hapus</button>
+                                        </form>
+                                    </div>
+                                </td>
+                            @endif
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="{{ auth()->user()->role === 'admin' ? 5 : 4 }}">Belum ada data kelas.</td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+    </div>
+@endsection
