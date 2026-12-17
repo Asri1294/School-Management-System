@@ -5,9 +5,15 @@
 @section('content')
     <div class="temp-card">
         <h1 class="judul-halaman">Data Guru</h1>
+        @if (session('success'))
+            <div class="pesan-sukses">{{ session('success') }}</div>
+        @endif
 
         <div class="bar-alat">
             <span class="total-data">Total: {{ $teachers->count() }} guru</span>
+        @if (auth()->user()->role === 'admin')
+            <a href="{{ route('teachers.create') }}" class="tombol-tambah">+ Tambah Guru</a>
+        @endif
         </div>
 
         <div class="tabel-bungkus">

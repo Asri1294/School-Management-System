@@ -48,5 +48,7 @@ Route::middleware('auth')->group(function () {
         Route::get('/classes/{schoolClass}/edit', [ClassController::class, 'edit'])->name('classes.edit');
         Route::put('/classes/{schoolClass}', [ClassController::class, 'update'])->name('classes.update');
         Route::delete('/classes/{schoolClass}', [ClassController::class, 'destroy'])->name('classes.destroy');
+        Route::get('/teachers/create', [TeacherController::class, 'create'])->name('teachers.create');
+        Route::post('/teachers', [TeacherController::class, 'store'])->name('teachers.store');
     });
 });

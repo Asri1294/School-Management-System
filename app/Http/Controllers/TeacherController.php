@@ -2,7 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Subject;
 use App\Models\Teacher;
+use App\Models\User;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\Rule;
 
 class TeacherController extends Controller
 {
@@ -16,5 +21,54 @@ class TeacherController extends Controller
             ->get();
 
         return view('teachers.index', compact('teachers'));
+    }
+
+    public function create()
+    {
+        $subjects = Subject::where('archived', 0)->orderBy('code')->get();
+
+        return view('teachers.add', compact('subjects'));
+    }
+
+    public function store(Request $request)
+    {
+        $validated = $request->validate([
+            'full_name' => ['required', 'string', 'max:100'],
+            'nip' => ['nullable', 'string', 'max:20', 'unique:tbl_teachers,nip'],
+            'phone' => ['nullable', 'string', 'max:20'],
+            'email' => ['required', 'email', 'max:100', 'unique:tbl_users,email'],
+            'password' => ['required', 'string', 'min:8', 'confirmed'],
+            'subjects' => ['nullable', 'array'],
+            'subjects.*' => [Rule::exists('tbl_subjects', 'id')->where('archived', 0)],
+        ], [
+            'full_name.required' => 'Nama lengkap wajib diisi.',
+            'nip.unique' => 'NIP sudah dipakai.',
+            'email.required' => 'Email wajib diisi.',
+            'email.email' => 'Format email tidak benar.',
+            'email.unique' => 'Email sudah dipakai.',
+            'password.required' => 'Kata sandi wajib diisi.',
+            'password.min' => 'Kata sandi minimal 8 karakter.',
+            'password.confirmed' => 'Ulangan kata sandi tidak sama.',
+        ]);
+
+        DB::transaction(function () use ($validated) {
+            $user = User::create([
+                'name' => $validated['full_name'],
+                'email' => $validated['email'],
+                'password' => $validated['password'],
+                'role' => 'teacher',
+            ]);
+
+            $teacher = Teacher::create([
+                'user_id' => $user->id,
+                'nip' => $validated['nip'] ?? null,
+                'full_name' => $validated['full_name'],
+                'phone' => $validated['phone'] ?? null,
+            ]);
+
+            $teacher->subjects()->sync($validated['subjects'] ?? []);
+        });
+
+        return redirect()->route('teachers.index')->with('success', 'Guru berhasil ditambahkan.');
     }
 }

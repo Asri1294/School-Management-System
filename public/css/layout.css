@@ -267,3 +267,16 @@
 .tombol-tambah { background: #2563eb; }
 .tombol-tambah:hover { background: #1d4ed8; }
 
+.daftar-centang {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 8px;
+}
+
+.daftar-centang label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: normal;
+}
+
