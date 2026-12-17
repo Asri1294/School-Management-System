@@ -16,7 +16,7 @@
 
             <div class="form-group">
                 <label for="email">Email <span class="required">*</span></label>
-                <input type="email" id="email" name="email" value="{{ old('email') }}" placeholder="contoh: nama@sekolah.test" autofocus>
+                <input type="email" id="email" name="email" value="{{ old('email') }}" placeholder="contoh: nama@gmail.com" autofocus>
                 @error('email')
                     <small class="error">{{ $message }}</small>
                 @enderror
@@ -37,5 +37,6 @@
             <button type="submit" class="btn btn-block">Masuk</button>
         </form>
     </div>
+    <script src="{{ asset('js/sandi.js') }}"></script>
 </body>
 </html>

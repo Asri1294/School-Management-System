@@ -88,6 +88,6 @@
             @yield('content')
         </main>
     </div>
-
+    <script src="{{ asset('js/sandi.js') }}"></script>
 </body>
 </html>
