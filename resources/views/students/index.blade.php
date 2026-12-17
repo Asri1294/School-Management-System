@@ -50,7 +50,7 @@
             </select>
         </form>
         <div class="bar-alat">
-            <span class="total-data">Total: {{ $students->count() }} siswa</span>
+            <span class="total-data">Total: {{ number_format($students->count(), 0, ',', '.') }} siswa</span>
 
             @if (auth()->user()->role === 'admin')
                 <a href="{{ route('students.create') }}" class="tombol-tambah">+ Tambah Siswa</a>

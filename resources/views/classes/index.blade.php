@@ -13,7 +13,7 @@
         @endif
 
         <div class="bar-alat">
-            <span class="total-data">Total: {{ $classes->count() }} kelas</span>
+            <span class="total-data">Total: {{ number_format($classes->count(), 0, ',', '.') }} kelas</span>
 
             @if (auth()->user()->role === 'admin')
                 <a href="{{ route('classes.create') }}" class="tombol-tambah">+ Tambah Kelas</a>
@@ -27,7 +27,7 @@
                         <th>No</th>
                         <th>Nama Kelas</th>
                         <th>Tahun Ajaran</th>
-                        <th>Jumlah Siswa</th>
+                        <th class="angka">Jumlah Siswa</th>
                         @if (auth()->user()->role === 'admin')
                             <th class="kolom-aksi">Aksi</th>
                         @endif
@@ -39,7 +39,7 @@
                             <td>{{ $loop->iteration }}</td>
                             <td>{{ $class->name }}</td>
                             <td>{{ $class->academic_year }}</td>
-                            <td>{{ $class->student_count }}</td>
+                            <td class="angka">{{ number_format($class->student_count, 0, ',', '.') }}</td>
                             @if (auth()->user()->role === 'admin')
                                 <td class="kolom-aksi">
                                     <div class="aksi-grup">

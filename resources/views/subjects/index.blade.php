@@ -13,7 +13,7 @@
         @endif
 
         <div class="bar-alat">
-            <span class="total-data">Total: {{ $subjects->count() }} mata pelajaran</span>
+            <span class="total-data">Total: {{ number_format($subjects->count(), 0, ',', '.') }} mata pelajaran</span>
 
             @if (auth()->user()->role === 'admin')
                 <a href="{{ route('subjects.create') }}" class="tombol-tambah">+ Tambah Mata Pelajaran</a>

@@ -10,7 +10,7 @@
         @endif
 
         <div class="bar-alat">
-            <span class="total-data">Total: {{ $teachers->count() }} guru</span>
+            <span class="total-data">Total: {{ number_format($teachers->count(), 0, ',', '.') }} guru</span>
         @if (auth()->user()->role === 'admin')
             <a href="{{ route('teachers.create') }}" class="tombol-tambah">+ Tambah Guru</a>
         @endif
