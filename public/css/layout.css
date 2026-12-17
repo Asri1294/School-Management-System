@@ -283,3 +283,40 @@
 .foto-besar { display: block; width: 96px; height: 96px; border-radius: 50%; object-fit: cover; margin-bottom: 8px; }
 .foto-kecil { display: block; width: 42px; height: 42px; min-width: 42px; border-radius: 50%; object-fit: cover; border: 2px solid #1e3a8a; }
 
+/* ===== Cari dan saring ===== */
+.bar-saring {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 16px 0;
+}
+
+.bar-saring input,
+.bar-saring select {
+    padding: 8px 10px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: inherit;
+    background: #ffffff;
+}
+
+.bar-saring input {
+    flex: 1;
+    min-width: 200px;
+}
+
+.tombol-cari {
+    padding: 8px 14px;
+    border: none;
+    border-radius: 8px;
+    background: #2563eb;
+    color: #ffffff;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.tombol-cari:hover {
+    background: #1d4ed8;
+}
