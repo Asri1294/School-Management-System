@@ -26,6 +26,9 @@
                         <th>Email</th>
                         <th>Telepon</th>
                         <th>Mata Pelajaran</th>
+                        @if (auth()->user()->role === 'admin')
+                            <th class="kolom-aksi">Aksi</th>
+                        @endif
                     </tr>
                 </thead>
                 <tbody>
@@ -37,10 +40,23 @@
                             <td>{{ $teacher->email ?? '-' }}</td>
                             <td>{{ $teacher->phone ?? '-' }}</td>
                             <td>{{ $teacher->subjects->pluck('code')->implode(', ') ?: '-' }}</td>
+                            @if (auth()->user()->role === 'admin')
+                                <td class="kolom-aksi">
+                                    <div class="aksi-grup">
+                                        <a href="{{ route('teachers.edit', $teacher->id) }}" class="tombol-ubah">Ubah</a>
+                                        <form action="{{ route('teachers.destroy', $teacher->id) }}" method="POST"
+                                            onsubmit="return confirm('Yakin ingin menghapus data guru ini?')">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="tombol-hapus">Hapus</button>
+                                        </form>
+                                    </div>
+                                </td>
+                            @endif
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="6">Belum ada data guru.</td>
+                            <td colspan="{{ auth()->user()->role === 'admin' ? 7 : 6 }}">Belum ada data guru.</td>
                         </tr>
                     @endforelse
                 </tbody>

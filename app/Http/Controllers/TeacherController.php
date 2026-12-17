@@ -71,4 +71,60 @@ class TeacherController extends Controller
 
         return redirect()->route('teachers.index')->with('success', 'Guru berhasil ditambahkan.');
     }
+
+    public function edit(Teacher $teacher)
+    {
+        $subjects = Subject::where('archived', 0)->orderBy('code')->get();
+
+        return view('teachers.edit', compact('teacher', 'subjects'));
+    }
+
+    public function update(Request $request, Teacher $teacher)
+    {
+        $rules = [
+            'full_name' => ['required', 'string', 'max:100'],
+            'nip' => ['nullable', 'string', 'max:20', Rule::unique('tbl_teachers', 'nip')->ignore($teacher->id)],
+            'phone' => ['nullable', 'string', 'max:20'],
+            'subjects' => ['nullable', 'array'],
+            'subjects.*' => [Rule::exists('tbl_subjects', 'id')->where('archived', 0)],
+        ];
+
+        if ($teacher->user) {
+            $rules['email'] = ['required', 'email', 'max:100', Rule::unique('tbl_users', 'email')->ignore($teacher->user_id)];
+        }
+
+        $validated = $request->validate($rules, [
+            'full_name.required' => 'Nama lengkap wajib diisi.',
+            'nip.unique' => 'NIP sudah dipakai.',
+            'email.required' => 'Email wajib diisi.',
+            'email.email' => 'Format email tidak benar.',
+            'email.unique' => 'Email sudah dipakai.',
+        ]);
+
+        DB::transaction(function () use ($validated, $teacher) {
+            $teacher->update([
+                'nip' => $validated['nip'] ?? null,
+                'full_name' => $validated['full_name'],
+                'phone' => $validated['phone'] ?? null,
+            ]);
+
+            if ($teacher->user) {
+                $teacher->user->update(['email' => $validated['email']]);
+            }
+
+            $teacher->subjects()->sync($validated['subjects'] ?? []);
+        });
+
+        return redirect()->route('teachers.index')->with('success', 'Data guru berhasil diubah.');
+    }
+
+    public function destroy(Teacher $teacher)
+    {
+        DB::transaction(function () use ($teacher) {
+            $teacher->update(['archived' => 1]);
+            $teacher->user?->update(['archived' => 1]);
+        });
+
+        return redirect()->route('teachers.index')->with('success', 'Data guru berhasil dihapus.');
+    }
 }
