@@ -320,3 +320,21 @@
 .tombol-cari:hover {
     background: #1d4ed8;
 }
+
+.tombol-ikon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border: none;
+    border-radius: 8px;
+    background: #2563eb;
+    color: #ffffff;
+    cursor: pointer;
+}
+
+.tombol-reset {
+    background: #e5e7eb;
+    color: #374151;
+}
