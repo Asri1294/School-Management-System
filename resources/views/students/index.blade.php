@@ -9,6 +9,34 @@
             <div class="pesan-sukses">{{ session('success') }}</div>
         @endif
 
+        <form method="GET" action="{{ route('students.index') }}" class="bar-saring">
+            <input type="text" name="cari" value="{{ request('cari') }}" placeholder="Cari nama atau NIS" autofocus>
+
+            <select name="kelas">
+                <option value="">Semua kelas</option>
+                @foreach ($classes as $class)
+                    <option value="{{ $class->id }}" @selected(request('kelas') == $class->id)>{{ $class->name }}</option>
+                @endforeach
+            </select>
+
+            <select name="status">
+                <option value="">Semua status</option>
+                <option value="active" @selected(request('status') === 'active')>Aktif</option>
+                <option value="transferred" @selected(request('status') === 'transferred')>Pindah</option>
+            </select>
+
+            <select name="urut">
+                <option value="">Kelas 1-6</option>
+                <option value="kelas_turun" @selected(request('urut') === 'kelas_turun')>Kelas 6-1</option>
+                <option value="az" @selected(request('urut') === 'az')>Nama A-Z</option>
+                <option value="za" @selected(request('urut') === 'za')>Nama Z-A</option>
+                <option value="terbaru" @selected(request('urut') === 'terbaru')>Terbaru</option>
+                <option value="terlama" @selected(request('urut') === 'terlama')>Terlama</option>
+            </select>
+
+            <button type="submit" class="tombol-cari">Terapkan</button>
+            <a href="{{ route('students.index') }}">Atur ulang</a>
+        </form>
         <div class="bar-alat">
             <span class="total-data">Total: {{ $students->count() }} siswa</span>
 
@@ -57,7 +85,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="{{ auth()->user()->role === 'admin' ? 7 : 6 }}">Belum ada data siswa.</td>
+                            <td colspan="{{ auth()->user()->role === 'admin' ? 7 : 6 }}">Data siswa tidak ditemukan.</td>
                         </tr>
                     @endforelse
                 </tbody>

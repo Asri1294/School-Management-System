@@ -10,16 +10,45 @@ use Illuminate\Http\Request;
 
 class StudentController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $students = Student::join('tbl_classes', 'tbl_students.class_id', '=', 'tbl_classes.id')
-            ->where('tbl_students.archived', 0)
-            ->select('tbl_students.*', 'tbl_classes.name as class_name')
-            ->orderBy('tbl_classes.name')
-            ->orderBy('tbl_students.full_name')
-            ->get();
+        $cari = trim((string) $request->query('cari'));
+        $kelas = $request->query('kelas');
+        $status = $request->query('status');
+        $urut = $request->query('urut');
 
-        return view('students.index', compact('students'));
+        $query = Student::join('tbl_classes', 'tbl_students.class_id', '=', 'tbl_classes.id')
+            ->where('tbl_students.archived', 0)
+            ->select('tbl_students.*', 'tbl_classes.name as class_name');
+
+        if ($cari !== '') {
+            $query->where(function ($q) use ($cari) {
+                $q->where('tbl_students.full_name', 'like', "%{$cari}%")
+                    ->orWhere('tbl_students.nis', 'like', "%{$cari}%");
+            });
+        }
+
+        if ($kelas) {
+            $query->where('tbl_students.class_id', $kelas);
+        }
+
+        if ($status) {
+            $query->where('tbl_students.status', $status);
+        }
+
+        match ($urut) {
+            'az' => $query->orderBy('tbl_students.full_name'),
+            'za' => $query->orderByDesc('tbl_students.full_name'),
+            'terbaru' => $query->orderByDesc('tbl_students.id'),
+            'terlama' => $query->orderBy('tbl_students.id'),
+            'kelas_turun' => $query->orderByDesc('tbl_classes.name')->orderBy('tbl_students.full_name'),
+            default => $query->orderBy('tbl_classes.name')->orderBy('tbl_students.full_name'),
+        };
+
+        $students = $query->get();
+        $classes = SchoolClass::where('archived', 0)->orderBy('name')->get();
+
+        return view('students.index', compact('students', 'classes'));
     }
 
     public function create()
