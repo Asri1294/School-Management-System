@@ -89,6 +89,33 @@
         </header>
 
         <main class="isi-halaman">
+            @php
+                $daftarModul = [
+                    'students' => 'Siswa',
+                    'teachers' => 'Guru',
+                    'classes' => 'Kelas',
+                    'subjects' => 'Mata Pelajaran',
+                ];
+                [$modul, $aksi] = array_pad(explode('.', request()->route()->getName()), 2, null);
+            @endphp
+
+            <nav class="breadcrumb" aria-label="Jejak halaman">
+                <a href="{{ route('dashboard') }}">Dashboard</a>
+
+                @if ($modul === 'profile')
+                    <span>/</span>
+                    <span>Profil Saya</span>
+                @elseif (isset($daftarModul[$modul]))
+                    <span>/</span>
+                    @if ($aksi === 'index')
+                        <span>{{ $daftarModul[$modul] }}</span>
+                    @else
+                        <a href="{{ route($modul . '.index') }}">{{ $daftarModul[$modul] }}</a>
+                        <span>/</span>
+                        <span>{{ $aksi === 'create' ? 'Tambah' : 'Ubah' }}</span>
+                    @endif
+                @endif
+            </nav>
             @yield('content')
         </main>
     </div>

@@ -338,3 +338,29 @@
     background: #e5e7eb;
     color: #374151;
 }
+
+.breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+    font-size: 14px;
+    color: #6b7280;
+}
+
+.breadcrumb a {
+    color: #2563eb;
+    text-decoration: none;
+}
+
+.breadcrumb a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+    .isi-halaman { padding: 12px; }
+    .temp-card { padding: 16px; }
+    .tabel-data th,
+    .tabel-data td { white-space: nowrap; }
+}
+

@@ -40,19 +40,19 @@
 
             <div class="form-baris">
                 <label for="current_password">Kata Sandi Lama</label>
-                <input type="password" id="current_password" name="current_password" class="form-input" placeholder="Kata sandi sekarang">
+                <input type="password" id="current_password" name="current_password" class="form-input" placeholder="Kata sandi sekarang" autocomplete="current-password">
                 @error('current_password') <div class="form-error">{{ $message }}</div> @enderror
             </div>
 
             <div class="form-baris">
                 <label for="password">Kata Sandi Baru</label>
-                <input type="password" id="password" name="password" class="form-input" placeholder="Minimal 8 karakter">
+                <input type="password" id="password" name="password" class="form-input" placeholder="Minimal 8 karakter" autocomplete="new-password">
                 @error('password') <div class="form-error">{{ $message }}</div> @enderror
             </div>
 
             <div class="form-baris">
                 <label for="password_confirmation">Ulangi Kata Sandi Baru</label>
-                <input type="password" id="password_confirmation" name="password_confirmation" class="form-input" placeholder="Ketik ulang">
+                <input type="password" id="password_confirmation" name="password_confirmation" class="form-input" placeholder="Ketik ulang" autocomplete="new-password">
             </div>
 
             <div class="form-aksi">
