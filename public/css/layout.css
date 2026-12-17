@@ -280,3 +280,6 @@
     font-weight: normal;
 }
 
+.foto-besar { display: block; width: 96px; height: 96px; border-radius: 50%; object-fit: cover; margin-bottom: 8px; }
+.foto-kecil { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; }
+

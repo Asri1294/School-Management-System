@@ -12,9 +12,18 @@
 
         <p class="catatan-form"><span class="form-wajib">*</span> wajib diisi</p>
 
-        <form action="{{ route('profile.update') }}" method="POST">
+        <form action="{{ route('profile.update') }}" method="POST" enctype="multipart/form-data">
             @csrf
             @method('PUT')
+
+            <div class="form-baris">
+                <label for="photo">Foto Profil</label>
+                @if ($user->photo)
+                    <img src="{{ asset('uploads/profil/' . $user->photo) }}" alt="Foto profil" class="foto-besar">
+                @endif
+                <input type="file" id="photo" name="photo" class="form-input" accept=".jpg,.jpeg,.png">
+                @error('photo') <div class="form-error">{{ $message }}</div> @enderror
+            </div>
 
             <div class="form-baris">
                 <label>Email</label>

@@ -66,10 +66,14 @@
                 <span class="label-peran">{{ ['admin' => 'Admin', 'teacher' => 'Guru', 'student' => 'Siswa'][auth()->user()->role] }}</span>
             </div>
             <a href="{{ route('profile.edit') }}" class="ikon-tombol" title="Profil Saya">
-                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="12" cy="8" r="4"/>
-                    <path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>
-                </svg>
+                @if (auth()->user()->photo)
+                    <img src="{{ asset('uploads/profil/' . auth()->user()->photo) }}" alt="Foto profil" class="foto-kecil">
+                @else
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="8" r="4"/>
+                        <path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>
+                    </svg>
+                @endif
             </a>
 
             <form action="{{ route('logout') }}" method="POST">

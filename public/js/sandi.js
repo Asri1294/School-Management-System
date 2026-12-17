@@ -11,6 +11,10 @@ document.querySelectorAll('input[type="password"]').forEach(function (kotak) {
     kotak.style.width = '100%';
     kotak.style.boxSizing = 'border-box';
     kotak.style.paddingRight = '44px';
+    const gaya = window.getComputedStyle(kotak);
+    ['height', 'padding', 'border', 'borderRadius', 'fontSize', 'fontFamily', 'backgroundColor', 'color', 'margin'].forEach(function (nama) {
+        kotak.style[nama] = gaya[nama];
+    });
 
     const tombol = document.createElement('button');
     tombol.type = 'button';
