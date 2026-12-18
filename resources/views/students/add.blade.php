@@ -71,7 +71,12 @@
             altFormat: 'j F Y',
             altInputClass: 'form-input',
             maxDate: new Date(Date.now() - 86400000),
-            allowInput: false
+            disableMobile: true,
+            allowInput: false,
+            onReady: function (selectedDates, dateStr, instance) {
+                instance.altInput.id = 'date_of_birth_tampil';
+                document.querySelector('label[for="date_of_birth"]').setAttribute('for', 'date_of_birth_tampil');
+            }
         });
     </script>
 @endsection
