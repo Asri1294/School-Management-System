@@ -43,7 +43,7 @@
                             @if (auth()->user()->role === 'admin')
                                 <td class="kolom-aksi">
                                     <div class="aksi-grup">
-                                        <a href="{{ route('teachers.edit', $teacher->id) }}" class="tombol-ubah">Ubah</a>
+                                        <a href="{{ route('teachers.edit', $teacher) }}" class="tombol-ubah">Ubah</a>
                                         <form action="{{ route('teachers.destroy', $teacher->id) }}" method="POST"
                                             onsubmit="return confirm('Yakin ingin menghapus data guru ini?')">
                                             @csrf

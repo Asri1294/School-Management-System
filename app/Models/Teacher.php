@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Support\Str;
 
 class Teacher extends Model
 {
@@ -29,5 +30,15 @@ class Teacher extends Model
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class, 'user_id');
+    }
+
+    public function getRouteKey(): string
+    {
+        return $this->id . '-' . Str::slug($this->full_name);
+    }
+
+    public function resolveRouteBinding($value, $field = null)
+    {
+        return $this->where('id', (int) $value)->first();
     }
 }
