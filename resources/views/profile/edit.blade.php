@@ -26,13 +26,13 @@
             </div>
 
             <div class="form-baris">
-                <label>Email</label>
-                <input type="email" class="form-input" value="{{ $user->email }}" disabled>
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" class="form-input" value="{{ $user->email }}" autocomplete="email" disabled>
             </div>
 
             <div class="form-baris">
                 <label for="name">Nama <span class="form-wajib">*</span></label>
-                <input type="text" id="name" name="name" class="form-input" value="{{ old('name', $user->name) }}" placeholder="Nama lengkap" autofocus>
+                <input type="text" id="name" name="name" class="form-input" value="{{ old('name', $user->name) }}" placeholder="Nama lengkap" autofocus autocomplete="name">
                 @error('name') <div class="form-error">{{ $message }}</div> @enderror
             </div>
 
