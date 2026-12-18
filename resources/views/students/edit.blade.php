@@ -48,8 +48,8 @@
 
             <div class="form-baris">
                 <label for="date_of_birth">Tanggal Lahir</label>
-                <input type="date" id="date_of_birth" name="date_of_birth" class="form-input"
-                    value="{{ old('date_of_birth', $student->date_of_birth?->format('Y-m-d')) }}">
+                <input type="text" id="date_of_birth" name="date_of_birth" class="form-input pilih-tanggal"
+                    value="{{ old('date_of_birth', $student->date_of_birth?->format('Y-m-d')) }}" placeholder="Pilih tanggal lahir">
                 @error('date_of_birth')
                     <div class="form-error">{{ $message }}</div>
                 @enderror
@@ -72,4 +72,19 @@
             </div>
         </form>
     </div>
+    
+    <link rel="stylesheet" href="{{ asset('css/flatpickr.min.css') }}">
+    <script src="{{ asset('js/flatpickr.min.js') }}"></script>
+    <script src="{{ asset('js/flatpickr-id.js') }}"></script>
+    <script>
+        flatpickr('.pilih-tanggal', {
+            locale: 'id',
+            dateFormat: 'Y-m-d',
+            altInput: true,
+            altFormat: 'j F Y',
+            altInputClass: 'form-input',
+            maxDate: new Date(Date.now() - 86400000),
+            allowInput: false
+        });
+    </script>
 @endsection
