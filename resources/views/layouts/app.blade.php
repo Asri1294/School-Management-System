@@ -10,7 +10,13 @@
 <body>
 
     <aside class="sidebar">
-        <div class="sidebar-brand">Sekolah SD</div>
+        <div class="sidebar-brand">
+            <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 7c-2-2-5-2-9-1v13c4-1 7-1 9 1 2-2 5-2 9-1V6c-4-1-7-1-9 1z"/>
+                <path d="M12 7v13"/>
+            </svg>
+            <span>Sekolah SD</span>
+        </div>
 
         <nav>
             <a href="{{ route('dashboard') }}"
@@ -57,6 +63,17 @@
                 </a>
             @endif
         </nav>
+        <form action="{{ route('logout') }}" method="POST" class="sidebar-keluar">
+            @csrf
+            <button type="submit" class="menu-item" title="Keluar">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                    <path d="M16 17l5-5-5-5"/>
+                    <path d="M21 12H9"/>
+                </svg>
+                <span>Keluar</span>
+            </button>
+        </form>
     </aside>
 
     <div class="konten-utama">
