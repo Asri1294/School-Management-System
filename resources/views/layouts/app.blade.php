@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title') - Sistem Manajemen Sekolah</title>
+    <link rel="icon" type="image/svg+xml" href="{{ asset('img/icon-sim-sd.svg') }}">
     <link rel="stylesheet" href="{{ asset('css/main-style.css') }}">
     <link rel="stylesheet" href="{{ asset('css/layout.css') }}">
 </head>
@@ -11,11 +12,8 @@
 
     <aside class="sidebar">
         <div class="sidebar-brand">
-            <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 7c-2-2-5-2-9-1v13c4-1 7-1 9 1 2-2 5-2 9-1V6c-4-1-7-1-9 1z"/>
-                <path d="M12 7v13"/>
-            </svg>
-            <span>Sekolah SD</span>
+            <img src="{{ asset('img/icon-sim-sd.svg') }}" alt="Logo SIM-SD" width="36" height="36">
+            <span>SIM-SD</span>
         </div>
 
         <nav>
