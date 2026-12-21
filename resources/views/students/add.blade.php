@@ -76,6 +76,9 @@
             onReady: function (selectedDates, dateStr, instance) {
                 instance.altInput.id = 'date_of_birth_tampil';
                 document.querySelector('label[for="date_of_birth"]').setAttribute('for', 'date_of_birth_tampil');
+                instance.calendarContainer.querySelectorAll('input, select').forEach(function (isian, urutan) {
+                    isian.name = 'kalender_' + urutan;
+                });
             }
         });
     </script>
