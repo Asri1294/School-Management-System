@@ -14,7 +14,7 @@
             <div class="form-baris">
                 <label for="name">Nama Kelas <span class="form-wajib">*</span></label>
                 <input type="text" id="name" name="name" class="form-input"
-                    value="{{ old('name', $schoolClass->name) }}" placeholder="Contoh: Kelas 1" maxlength="50" autofocus>
+                    value="{{ old('name', $schoolClass->name) }}" placeholder="Contoh: Kelas 1" maxlength="50" autocomplete="off" autofocus>
                 @error('name')
                     <div class="form-error">{{ $message }}</div>
                 @enderror
@@ -23,7 +23,7 @@
             <div class="form-baris">
                 <label for="academic_year">Tahun Ajaran <span class="form-wajib">*</span></label>
                 <input type="text" id="academic_year" name="academic_year" class="form-input"
-                    value="{{ old('academic_year', $schoolClass->academic_year) }}" placeholder="Contoh: 2026/2027" maxlength="9">
+                    value="{{ old('academic_year', $schoolClass->academic_year) }}" placeholder="Contoh: 2026/2027" maxlength="9" autocomplete="off">
                 @error('academic_year')
                     <div class="form-error">{{ $message }}</div>
                 @enderror

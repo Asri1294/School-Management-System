@@ -14,7 +14,7 @@
             <div class="form-baris">
                 <label for="code">Kode <span class="form-wajib">*</span></label>
                 <input type="text" id="code" name="code" class="form-input"
-                    value="{{ old('code', $subject->code) }}" placeholder="Contoh: MTK" maxlength="20" autofocus>
+                    value="{{ old('code', $subject->code) }}" placeholder="Contoh: MTK" maxlength="20" autocomplete="off" autofocus>
                 @error('code')
                     <div class="form-error">{{ $message }}</div>
                 @enderror
@@ -23,7 +23,7 @@
             <div class="form-baris">
                 <label for="name">Nama Mata Pelajaran <span class="form-wajib">*</span></label>
                 <input type="text" id="name" name="name" class="form-input"
-                    value="{{ old('name', $subject->name) }}" placeholder="Contoh: Matematika">
+                    value="{{ old('name', $subject->name) }}" placeholder="Contoh: Matematika" autocomplete="off">
                 @error('name')
                     <div class="form-error">{{ $message }}</div>
                 @enderror
