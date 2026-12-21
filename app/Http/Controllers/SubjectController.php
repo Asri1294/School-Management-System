@@ -11,6 +11,10 @@ class SubjectController extends Controller
     public function index()
     {
         $subjects = Subject::where('archived', 0)
+            ->with(['teachers' => function ($query) {
+                $query->where('tbl_teachers.archived', 0)
+                    ->orderBy('tbl_teachers.full_name');
+            }])
             ->orderBy('name')
             ->get();
 

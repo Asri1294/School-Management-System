@@ -27,6 +27,7 @@
                         <th>No</th>
                         <th>Kode</th>
                         <th>Nama Mata Pelajaran</th>
+                        <th>Guru Pengampu</th>
                         @if (auth()->user()->role === 'admin')
                             <th class="kolom-aksi">Aksi</th>
                         @endif
@@ -38,6 +39,7 @@
                             <td>{{ $loop->iteration }}</td>
                             <td>{{ $subject->code }}</td>
                             <td>{{ $subject->name }}</td>
+                            <td>{{ $subject->teachers->pluck('full_name')->implode(', ') ?: 'Belum ada guru' }}</td>
                             @if (auth()->user()->role === 'admin')
                                 <td class="kolom-aksi">
                                     <div class="aksi-grup">
@@ -54,7 +56,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="{{ auth()->user()->role === 'admin' ? 4 : 3 }}">Belum ada data mata pelajaran.</td>
+                            <td colspan="{{ auth()->user()->role === 'admin' ? 5 : 4 }}">Belum ada data mata pelajaran.</td>
                         </tr>
                     @endforelse
                 </tbody>
