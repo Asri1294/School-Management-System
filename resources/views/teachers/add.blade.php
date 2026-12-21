@@ -13,7 +13,7 @@
             <div class="form-baris">
                 <label for="full_name">Nama Lengkap <span class="form-wajib">*</span></label>
                 <input type="text" id="full_name" name="full_name" class="form-input"
-                    value="{{ old('full_name') }}" placeholder="Ketik nama lengkap guru" autofocus>
+                    value="{{ old('full_name') }}" placeholder="Ketik nama lengkap guru" autofocus autocomplete="off">
                 @error('full_name')
                     <div class="form-error">{{ $message }}</div>
                 @enderror
@@ -23,7 +23,7 @@
                 <div class="form-baris">
                     <label for="nip">NIP</label>
                     <input type="text" id="nip" name="nip" class="form-input"
-                        value="{{ old('nip') }}" placeholder="Kosongkan jika honorer" maxlength="20">
+                        value="{{ old('nip') }}" placeholder="Kosongkan jika honorer" maxlength="20" autocomplete="off">
                     @error('nip')
                         <div class="form-error">{{ $message }}</div>
                     @enderror
@@ -32,7 +32,7 @@
                 <div class="form-baris">
                     <label for="phone">Telepon</label>
                     <input type="text" id="phone" name="phone" class="form-input"
-                        value="{{ old('phone') }}" placeholder="Nomor telepon" maxlength="20">
+                        value="{{ old('phone') }}" placeholder="Nomor telepon" maxlength="20" autocomplete="off">
                     @error('phone')
                         <div class="form-error">{{ $message }}</div>
                     @enderror
@@ -64,7 +64,7 @@
             </div>
 
             <div class="form-baris">
-                <label>Mata Pelajaran</label>
+                <div class="judul-kelompok">Mata Pelajaran</div>
                 <div class="daftar-centang">
                     @foreach ($subjects as $subject)
                         <label>

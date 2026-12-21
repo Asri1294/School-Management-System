@@ -13,7 +13,7 @@
             <div class="form-baris">
                 <label for="name">Nama Kelas <span class="form-wajib">*</span></label>
                 <input type="text" id="name" name="name" class="form-input"
-                    value="{{ old('name') }}" placeholder="Contoh: Kelas 1" maxlength="50" autofocus>
+                    value="{{ old('name') }}" placeholder="Contoh: Kelas 1" maxlength="50" autofocus autocomplete="off">
                 @error('name')
                     <div class="form-error">{{ $message }}</div>
                 @enderror
