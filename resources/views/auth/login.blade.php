@@ -3,12 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Masuk - School Management System</title>
+    <title>Masuk - SIM-SD</title>
+    <link rel="icon" type="image/svg+xml" href="{{ asset('img/icon-sim-sd.svg') }}">
     <link rel="stylesheet" href="{{ asset('css/main-style.css') }}">
 </head>
 <body class="login-page">
     <div class="login-card">
-        <h1>School Management System</h1>
+        <h1><img src="{{ asset('img/logo-sim-sd.svg') }}" alt="SIM-SD Sistem Manajemen Sekolah" class="login-logo"></h1>
         <p class="subtitle">Silakan masuk dengan akun Anda</p>
 
         <form method="POST" action="{{ route('login.process') }}" novalidate>

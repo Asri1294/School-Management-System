@@ -12,7 +12,7 @@
 
     <aside class="sidebar">
         <div class="sidebar-brand">
-            <img src="{{ asset('img/icon-sim-sd.svg') }}" alt="Logo SIM-SD" width="36" height="36">
+            <img src="{{ asset('img/icon-sim-sd.svg') }}" alt="Logo SIM-SD" width="44" height="44">
             <span>SIM-SD</span>
         </div>
 

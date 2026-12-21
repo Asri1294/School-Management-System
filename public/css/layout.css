@@ -395,5 +395,6 @@
     .sidebar-brand span { display: none; }
 }
 
-.sidebar-brand img { background: #ffffff; padding: 2px; border-radius: 10px; }
+.sidebar-brand img { background: #ffffff; padding: 0; border-radius: 12px; }
+.login-logo { display: block; width: 100%; max-width: 300px; height: auto; margin: 0 auto 8px; }
 
