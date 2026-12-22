@@ -26,5 +26,5 @@ document.querySelectorAll('.pesan-sukses').forEach(function (pesan) {
         setTimeout(function () { pesan.remove(); }, 400);
     }
     pesan.addEventListener('click', tutup);
-    setTimeout(tutup, 5000);
+    setTimeout(tutup, 7000);
 });

@@ -437,3 +437,11 @@
 .dialog-tombol button { padding: 8px 16px; font-size: 14px; font-family: inherit; }
 .pesan-sukses { position: fixed; top: 68px; right: 16px; z-index: 50; max-width: min(360px, calc(100vw - 96px)); margin: 0; border: 1px solid #86efac; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15); cursor: pointer; transition: opacity 0.4s; }
 .pesan-sukses.hilang { opacity: 0; }
+
+.tabel-data th:first-child, .tabel-data td:first-child { width: 48px; }
+.tabel-data th.angka, .tabel-data td.angka { width: 140px; }
+.tabel-data .kolom-aksi { width: 1%; white-space: nowrap; }
+.daftar-label { display: flex; flex-wrap: wrap; gap: 6px; min-width: 180px; }
+.lencana-info { background: #dbeafe; color: #1e3a8a; white-space: nowrap; }
+.tombol-hapus:focus-visible { outline: 2px solid #b91c1c; outline-offset: 2px; }
+

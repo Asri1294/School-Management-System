@@ -39,7 +39,15 @@
                             <td>{{ $loop->iteration }}</td>
                             <td>{{ $subject->code }}</td>
                             <td>{{ $subject->name }}</td>
-                            <td>{{ $subject->teachers->pluck('full_name')->implode(', ') ?: 'Belum ada guru' }}</td>
+                            <td>
+                                <div class="daftar-label">
+                                    @forelse ($subject->teachers as $teacher)
+                                        <span class="lencana lencana-info">{{ $teacher->full_name }}</span>
+                                    @empty
+                                        <span class="note">Belum ada guru</span>
+                                    @endforelse
+                                </div>
+                            </td>
                             @if (auth()->user()->role === 'admin')
                                 <td class="kolom-aksi">
                                     <div class="aksi-grup">

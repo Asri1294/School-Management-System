@@ -39,7 +39,15 @@
                             <td>{{ $teacher->full_name }}</td>
                             <td>{{ $teacher->email ?? '-' }}</td>
                             <td>{{ $teacher->phone ?? '-' }}</td>
-                            <td>{{ $teacher->subjects->pluck('code')->implode(', ') ?: '-' }}</td>
+                            <td>
+                                <div class="daftar-label">
+                                    @forelse ($teacher->subjects as $subject)
+                                        <span class="lencana lencana-info" title="{{ $subject->name }}">{{ $subject->code }}</span>
+                                    @empty
+                                        -
+                                    @endforelse
+                                </div>
+                            </td>
                             @if (auth()->user()->role === 'admin')
                                 <td class="kolom-aksi">
                                     <div class="aksi-grup">
