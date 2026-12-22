@@ -12,6 +12,7 @@ class DashboardController extends Controller
     public function index()
     {
     $summary = null;
+    $perKelas = collect();
 
         if (in_array(auth()->user()->role, ['admin', 'teacher'])) {
             $summary = [
@@ -20,6 +21,16 @@ class DashboardController extends Controller
                 'classes' => SchoolClass::where('archived', 0)->count(),
                 'subjects' => Subject::where('archived', 0)->count(),
             ];
+            $perKelas = SchoolClass::leftJoin('tbl_students', function ($join) {
+                $join->on('tbl_students.class_id', '=', 'tbl_classes.id')
+                    ->where('tbl_students.archived', 0);
+            })
+            ->where('tbl_classes.archived', 0)
+            ->groupBy('tbl_classes.id', 'tbl_classes.name')
+            ->orderBy('tbl_classes.name')
+            ->select('tbl_classes.id', 'tbl_classes.name')
+            ->selectRaw('COUNT(tbl_students.id) as total')
+            ->get();
         }
 
                 $student = null;
@@ -32,6 +43,6 @@ class DashboardController extends Controller
                 ->first();
         }
 
-        return view('dashboard.index', compact('summary', 'student'));
+        return view('dashboard.index', compact('summary', 'student', 'perKelas'));
     }
 }

@@ -162,3 +162,11 @@ body {
     height: auto;
     margin: 0 auto 8px;
 }
+
+a.stat-card { text-decoration: none; border: 1px solid #bfdbfe; }
+a.stat-card:hover { background: #dbeafe; }
+.stat-ikon { display: block; font-size: 26px; }
+.grafik { display: grid; gap: 10px; }
+.grafik-baris { display: grid; grid-template-columns: 70px 1fr 30px; align-items: center; gap: 10px; font-size: 14px; }
+.grafik-jalur { background: #eff6ff; border-radius: 6px; }
+.grafik-isi { height: 18px; background: #2563eb; border-radius: 6px; }

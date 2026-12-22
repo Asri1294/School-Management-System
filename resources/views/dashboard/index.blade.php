@@ -10,22 +10,34 @@
 
         @if ($summary)
             <div class="card-grid">
-                <div class="stat-card">
-                    <span class="stat-number">{{ number_format($summary['students'], 0, ',', '.') }}</span>
-                    <span class="stat-label">Siswa</span>
-                </div>
-                <div class="stat-card">
-                    <span class="stat-number">{{ number_format($summary['teachers'], 0, ',', '.') }}</span>
-                    <span class="stat-label">Guru</span>
-                </div>
-                <div class="stat-card">
-                    <span class="stat-number">{{ number_format($summary['classes'], 0, ',', '.') }}</span>
-                    <span class="stat-label">Kelas</span>
-                </div>
-                <div class="stat-card">
-                    <span class="stat-number">{{ number_format($summary['subjects'], 0, ',', '.') }}</span>
-                    <span class="stat-label">Mata Pelajaran</span>
-                </div>
+                @foreach ([
+                    ['students', 'Siswa', '👦'],
+                    ['teachers', 'Guru', '🎓'],
+                    ['classes', 'Kelas', '🏫'],
+                    ['subjects', 'Mata Pelajaran', '📚'],
+                ] as [$kunci, $label, $ikon])
+                    <a href="{{ route($kunci . '.index') }}" class="stat-card">
+                        <span class="stat-ikon">{{ $ikon }}</span>
+                        <span class="stat-number">{{ number_format($summary[$kunci], 0, ',', '.') }}</span>
+                        <span class="stat-label">{{ $label }}</span>
+                    </a>
+                @endforeach
+            </div>
+
+            <h2>Jumlah Siswa per Kelas</h2>
+            @php $terbanyak = max($perKelas->max('total') ?? 0, 1); @endphp
+            <div class="grafik">
+                @forelse ($perKelas as $kelas)
+                    <div class="grafik-baris">
+                        <span>{{ $kelas->name }}</span>
+                        <div class="grafik-jalur">
+                            <div class="grafik-isi" style="width: {{ $kelas->total / $terbanyak * 100 }}%"></div>
+                        </div>
+                        <strong>{{ $kelas->total }}</strong>
+                    </div>
+                @empty
+                    <p class="note">Belum ada data kelas.</p>
+                @endforelse
             </div>
         @elseif ($student)
             <h2>Data Diri</h2>
