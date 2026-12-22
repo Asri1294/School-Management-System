@@ -27,17 +27,17 @@
             <h2>Jumlah Siswa per Kelas</h2>
             @php $terbanyak = max($perKelas->max('total') ?? 0, 1); @endphp
             <div class="grafik">
-                @forelse ($perKelas as $kelas)
-                    <div class="grafik-baris">
-                        <span>{{ $kelas->name }}</span>
-                        <div class="grafik-jalur">
-                            <div class="grafik-isi" style="width: {{ $kelas->total / $terbanyak * 100 }}%"></div>
-                        </div>
-                        <strong>{{ $kelas->total }}</strong>
+            @forelse ($perKelas as $kelas)
+                <div class="grafik-kolom">
+                    <strong>{{ $kelas->total }}</strong>
+                    <div class="grafik-jalur">
+                        <div class="grafik-isi" style="height: {{ $kelas->total / $terbanyak * 100 }}%"></div>
                     </div>
-                @empty
-                    <p class="note">Belum ada data kelas.</p>
-                @endforelse
+                    <span>{{ $kelas->name }}</span>
+                </div>
+            @empty
+                <p class="note">Belum ada data kelas.</p>
+            @endforelse
             </div>
         @elseif ($student)
             <h2>Data Diri</h2>

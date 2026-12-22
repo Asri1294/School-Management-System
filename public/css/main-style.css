@@ -166,7 +166,7 @@ body {
 a.stat-card { text-decoration: none; border: 1px solid #bfdbfe; }
 a.stat-card:hover { background: #dbeafe; }
 .stat-ikon { display: block; font-size: 26px; }
-.grafik { display: grid; gap: 10px; }
-.grafik-baris { display: grid; grid-template-columns: 70px 1fr 30px; align-items: center; gap: 10px; font-size: 14px; }
-.grafik-jalur { background: #eff6ff; border-radius: 6px; }
-.grafik-isi { height: 18px; background: #2563eb; border-radius: 6px; }
+.grafik { display: flex; align-items: flex-end; gap: 8px; max-width: 560px; margin: 0 auto; }
+.grafik-kolom { flex: 1; min-width: 0; text-align: center; font-size: 13px; }
+.grafik-jalur { display: flex; align-items: flex-end; height: 180px; border-bottom: 2px solid #93c5fd; }
+.grafik-isi { width: 100%; background: #2563eb; border-radius: 6px 6px 0 0; }
