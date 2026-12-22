@@ -454,3 +454,22 @@
 @media (max-width: 768px) { .menu-label { display: none; } }
 @media (max-width: 600px) { .topbar-judul { display: none; } }
 
+/* ===== Sidebar bisa disembunyikan ===== */
+@media (min-width: 769px) {
+    body.menu-tutup .sidebar { display: none; }
+    body.menu-tutup .konten-utama { margin-left: 0; }
+}
+
+@media (max-width: 768px) {
+    .sidebar { width: 250px; z-index: 100; transform: translateX(-100%); visibility: hidden; }
+    .konten-utama { margin-left: 0; }
+    body.menu-buka .sidebar { transform: none; visibility: visible; }
+    body.menu-buka::after { content: ""; position: fixed; inset: 0; z-index: 90; background: rgba(15, 23, 42, 0.5); }
+
+    .sidebar-brand { justify-content: flex-start; padding: 20px; }
+    .sidebar-brand span, .menu-item span { display: inline; }
+    .menu-item { justify-content: flex-start; padding: 12px 20px; }
+    .menu-label { display: block; }
+}
+
+@media (max-width: 600px) { .tombol-menu { margin-right: auto; } }

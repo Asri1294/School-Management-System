@@ -77,6 +77,11 @@
 
     <div class="konten-utama">
         <header class="topbar">
+        <button type="button" id="tombol-menu" class="ikon-tombol tombol-menu" title="Buka atau tutup menu" aria-label="Buka atau tutup menu">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <path d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+        </button>
         <div class="topbar-judul">Sistem Manajemen Sekolah</div>
             <div class="info-pengguna">
                 <span>{{ auth()->user()->name }}</span>
@@ -150,5 +155,6 @@
     <script src="{{ asset('js/sandi.js') }}"></script>
     <script src="{{ asset('js/waktu.js') }}"></script>
     <script src="{{ asset('js/konfirmasi.js') }}"></script>
+    <script src="{{ asset('js/menu.js') }}"></script>
 </body>
 </html>
