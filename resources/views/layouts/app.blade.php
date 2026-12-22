@@ -27,6 +27,7 @@
             </a>
 
             @if (in_array(auth()->user()->role, ['admin', 'teacher']))
+            <div class="menu-label">Data Sekolah</div>
                 <a href="{{ route('students.index') }}" class="menu-item {{ request()->routeIs('students.*') ? 'aktif' : '' }}">
                     <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <circle cx="12" cy="8" r="4"/>
@@ -76,6 +77,7 @@
 
     <div class="konten-utama">
         <header class="topbar">
+        <div class="topbar-judul">Sistem Manajemen Sekolah</div>
             <div class="info-pengguna">
                 <span>{{ auth()->user()->name }}</span>
                 <span class="label-peran">{{ ['admin' => 'Admin', 'teacher' => 'Guru', 'student' => 'Siswa'][auth()->user()->role] }}</span>
