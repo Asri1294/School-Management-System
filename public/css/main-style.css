@@ -154,3 +154,11 @@ body {
 .note {
     color: #6b7280;
 }
+
+.login-logo {
+    display: block;
+    width: 100%;
+    max-width: 300px;
+    height: auto;
+    margin: 0 auto 8px;
+}
