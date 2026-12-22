@@ -23,22 +23,6 @@
                     </a>
                 @endforeach
             </div>
-
-            <h2>Jumlah Siswa per Kelas</h2>
-            @php $terbanyak = max($perKelas->max('total') ?? 0, 1); @endphp
-            <div class="grafik">
-            @forelse ($perKelas as $kelas)
-                <div class="grafik-kolom">
-                    <strong>{{ $kelas->total }}</strong>
-                    <div class="grafik-jalur">
-                        <div class="grafik-isi" style="height: {{ $kelas->total / $terbanyak * 100 }}%"></div>
-                    </div>
-                    <span>{{ $kelas->name }}</span>
-                </div>
-            @empty
-                <p class="note">Belum ada data kelas.</p>
-            @endforelse
-            </div>
         @elseif ($student)
             <h2>Data Diri</h2>
             <table class="data-diri">
@@ -53,4 +37,26 @@
             <p class="note">Data siswa untuk akun ini belum tersedia.</p>
         @endif
     </div>
+
+    @if ($summary)
+        <div class="dashboard-bawah">
+            <div class="temp-card">
+                <h2>Jumlah Siswa per Kelas</h2>
+                @php $terbanyak = max($perKelas->max('total') ?? 0, 1); @endphp
+                <div class="grafik">
+                    @forelse ($perKelas as $kelas)
+                        <div class="grafik-kolom">
+                            <strong>{{ $kelas->total }}</strong>
+                            <div class="grafik-jalur">
+                                <div class="grafik-isi" style="height: {{ $kelas->total / $terbanyak * 100 }}%"></div>
+                            </div>
+                            <span>{{ $kelas->name }}</span>
+                        </div>
+                    @empty
+                        <p class="note">Belum ada data kelas.</p>
+                    @endforelse
+                </div>
+            </div>
+        </div>
+    @endif
 @endsection

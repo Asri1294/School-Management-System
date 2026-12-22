@@ -170,3 +170,7 @@ a.stat-card:hover { background: #dbeafe; }
 .grafik-kolom { flex: 1; min-width: 0; text-align: center; font-size: 13px; }
 .grafik-jalur { display: flex; align-items: flex-end; height: 180px; border-bottom: 2px solid #93c5fd; }
 .grafik-isi { width: 100%; background: #2563eb; border-radius: 6px 6px 0 0; }
+
+.dashboard-bawah { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+.dashboard-bawah h2 { margin-top: 0; font-size: 18px; }
+@media (max-width: 900px) { .dashboard-bawah { grid-template-columns: 1fr; } }
