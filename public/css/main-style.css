@@ -174,3 +174,6 @@ a.stat-card:hover { background: #dbeafe; }
 .dashboard-bawah { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
 .dashboard-bawah h2 { margin-top: 0; font-size: 18px; }
 @media (max-width: 900px) { .dashboard-bawah { grid-template-columns: 1fr; } }
+.grafik-jalur { flex-direction: column; justify-content: flex-end; align-items: center; }
+.grafik-isi { max-width: 44px; }
+.grafik-kolom:hover .grafik-isi { background: #1d4ed8; }

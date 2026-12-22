@@ -46,9 +46,9 @@
                 <div class="grafik">
                     @forelse ($perKelas as $kelas)
                         <div class="grafik-kolom">
-                            <strong>{{ $kelas->total }}</strong>
                             <div class="grafik-jalur">
-                                <div class="grafik-isi" style="height: {{ $kelas->total / $terbanyak * 100 }}%"></div>
+                                <strong>{{ $kelas->total }}</strong>
+                                <div class="grafik-isi" style="height: {{ round($kelas->total / $terbanyak * 150) }}px"></div>
                             </div>
                             <span>{{ $kelas->name }}</span>
                         </div>
