@@ -137,7 +137,16 @@
             @yield('content')
         </main>
     </div>
+    <dialog id="dialog-hapus" class="dialog-hapus">
+        <h2>Konfirmasi Hapus</h2>
+        <p id="dialog-teks"></p>
+        <div class="dialog-tombol">
+            <button type="button" id="dialog-batal" class="tombol-batal" autofocus>Batal</button>
+            <button type="button" id="dialog-ya" class="tombol-hapus">Ya, hapus</button>
+        </div>
+    </dialog>
     <script src="{{ asset('js/sandi.js') }}"></script>
     <script src="{{ asset('js/waktu.js') }}"></script>
+    <script src="{{ asset('js/konfirmasi.js') }}"></script>
 </body>
 </html>
