@@ -3,7 +3,7 @@
 @section('title', 'Daftar Kelas')
 
 @section('content')
-    <div class="temp-card">
+    <div class="temp-card kartu-sedang">
         <h1 class="judul-halaman">Daftar Kelas</h1>
         @if (session('success'))
             <div class="pesan-sukses">{{ session('success') }}</div>
