@@ -80,7 +80,11 @@
                             <td>{{ $student->full_name }}</td>
                             <td>{{ $student->class_name }}</td>
                             <td>{{ $student->date_of_birth?->translatedFormat('j M Y') }}</td>
-                            <td>{{ $student->status === 'active' ? 'Aktif' : 'Pindah' }}</td>
+                            <td>
+                                <span class="lencana {{ $student->status === 'active' ? 'lencana-aktif' : 'lencana-pindah' }}">
+                                    {{ $student->status === 'active' ? 'Aktif' : 'Pindah' }}
+                                </span>
+                            </td>
                             @if (auth()->user()->role === 'admin')
                                 <td class="kolom-aksi">
                                     <div class="aksi-grup">
