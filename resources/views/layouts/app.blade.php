@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>@yield('title') - Sistem Manajemen Sekolah</title>
+    <title>@yield('title') - SIM-SD</title>
     <link rel="icon" type="image/svg+xml" href="{{ asset('img/icon-sim-sd.svg') }}">
     <link rel="stylesheet" href="{{ asset('css/main-style.css') }}">
     <link rel="stylesheet" href="{{ asset('css/layout.css') }}">
@@ -114,6 +114,7 @@
                 [$modul, $aksi] = array_pad(explode('.', request()->route()->getName()), 2, null);
             @endphp
 
+            <div class="bilah-jejak">
             <nav class="breadcrumb" aria-label="Jejak halaman">
                 <a href="{{ route('dashboard') }}">Dashboard</a>
 
@@ -131,9 +132,12 @@
                     @endif
                 @endif
             </nav>
+                <div class="waktu" id="waktu"></div>
+            </div>
             @yield('content')
         </main>
     </div>
     <script src="{{ asset('js/sandi.js') }}"></script>
+    <script src="{{ asset('js/waktu.js') }}"></script>
 </body>
 </html>

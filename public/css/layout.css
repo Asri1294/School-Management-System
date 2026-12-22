@@ -396,5 +396,31 @@
 }
 
 .sidebar-brand img { background: #ffffff; padding: 0; border-radius: 12px; }
-.login-logo { display: block; width: 100%; max-width: 300px; height: auto; margin: 0 auto 8px; }
+
+.bilah-jejak {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px 16px;
+    margin-bottom: 16px;
+    padding: 12px 18px;
+    background: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.bilah-jejak .breadcrumb {
+    margin: 0;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+}
+
+.waktu {
+    font-size: 14px;
+    font-weight: 600;
+    color: #4b5563;
+    font-variant-numeric: tabular-nums;
+}
 
