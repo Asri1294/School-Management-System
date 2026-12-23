@@ -39,7 +39,7 @@
     </div>
 
     @if ($summary)
-        <div class="dashboard-bawah">
+        <div class="dashboard-bawah dua-kolom">
             <div class="temp-card">
                 <h2>Jumlah Siswa per Kelas</h2>
                 @php $terbanyak = max($perKelas->max('total') ?? 0, 1); @endphp
@@ -56,6 +56,20 @@
                         <p class="note">Belum ada data kelas.</p>
                     @endforelse
                 </div>
+            </div>
+            <div class="temp-card">
+                <h2>Guru Pengampu per Mapel</h2>
+                <table class="tabel-pengampu">
+                    <tr><th>Mata Pelajaran</th><th class="angka">Jumlah Guru</th></tr>
+                    @forelse ($pengampu as $mapel)
+                        <tr>
+                            <td>{{ $mapel->name }}</td>
+                            <td class="angka">{{ number_format($mapel->teachers_count, 0, ',', '.') }}</td>
+                        </tr>
+                    @empty
+                        <tr><td colspan="2">Belum ada data mata pelajaran.</td></tr>
+                    @endforelse
+                </table>
             </div>
         </div>
     @endif
