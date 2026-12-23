@@ -11,14 +11,24 @@ use Illuminate\Validation\Rule;
 
 class TeacherController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $teachers = Teacher::leftJoin('tbl_users', 'tbl_teachers.user_id', '=', 'tbl_users.id')
+        $cari = trim((string) $request->query('cari'));
+
+        $query = Teacher::leftJoin('tbl_users', 'tbl_teachers.user_id', '=', 'tbl_users.id')
             ->where('tbl_teachers.archived', 0)
             ->select('tbl_teachers.*', 'tbl_users.email')
-            ->with(['subjects' => fn ($query) => $query->where('tbl_subjects.archived', 0)])
-            ->orderBy('tbl_teachers.full_name')
-            ->get();
+            ->with(['subjects' => fn ($query) => $query->where('tbl_subjects.archived', 0)]);
+
+        if ($cari !== '') {
+            $query->where(function ($q) use ($cari) {
+                $q->where('tbl_teachers.full_name', 'like', "%{$cari}%")
+                    ->orWhere('tbl_teachers.nip', 'like', "%{$cari}%");
+            });
+        }
+
+        $arah = $request->query('urut') === 'za' ? 'desc' : 'asc';
+        $teachers = $query->orderBy('tbl_teachers.full_name', $arah)->get();
 
         return view('teachers.index', compact('teachers'));
     }

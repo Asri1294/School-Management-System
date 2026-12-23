@@ -12,6 +12,15 @@
             <div class="pesan-galat">{{ session('error') }}</div>
         @endif
 
+        <form method="GET" action="{{ route('subjects.index') }}" class="bar-saring">
+            <input type="text" name="cari" value="{{ request('cari') }}" placeholder="Cari kode atau nama" autofocus>
+            @include('partials.tombol-cari', ['alamat' => route('subjects.index')])
+            <select name="urut" onchange="this.form.submit()">
+                <option value="">Nama A-Z</option>
+                <option value="za" @selected(request('urut') === 'za')>Nama Z-A</option>
+                <option value="kode" @selected(request('urut') === 'kode')>Urut kode</option>
+            </select>
+        </form>
         <div class="bar-alat">
             <span class="total-data">Total: {{ number_format($subjects->count(), 0, ',', '.') }} mata pelajaran</span>
 
@@ -64,7 +73,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="{{ auth()->user()->role === 'admin' ? 5 : 4 }}">Belum ada data mata pelajaran.</td>
+                            <td colspan="{{ auth()->user()->role === 'admin' ? 5 : 4 }}">Data mata pelajaran tidak ditemukan.</td>
                         </tr>
                     @endforelse
                 </tbody>

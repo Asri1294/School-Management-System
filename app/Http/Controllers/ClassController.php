@@ -10,9 +10,12 @@ use Illuminate\Validation\Rule;
 
 class ClassController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $classes = SchoolClass::leftJoin('tbl_students', function ($join) {
+        $cari = trim((string) $request->query('cari'));
+        $tahun = $request->query('tahun');
+
+        $query = SchoolClass::leftJoin('tbl_students', function ($join) {
                 $join->on('tbl_classes.id', '=', 'tbl_students.class_id')
                     ->where('tbl_students.archived', 0);
             })
@@ -25,11 +28,23 @@ class ClassController extends Controller
                 'tbl_classes.archived',
                 'tbl_classes.created_at',
                 'tbl_classes.updated_at'
-            )
-            ->orderBy('tbl_classes.name')
-            ->get();
+            );
 
-        return view('classes.index', compact('classes'));
+        if ($cari !== '') {
+            $query->where('tbl_classes.name', 'like', "%{$cari}%");
+        }
+
+        if ($tahun) {
+            $query->where('tbl_classes.academic_year', $tahun);
+        }
+
+        $classes = $query->orderBy('tbl_classes.name')->get();
+        $daftarTahun = SchoolClass::where('archived', 0)
+            ->distinct()
+            ->orderByDesc('academic_year')
+            ->pluck('academic_year');
+
+        return view('classes.index', compact('classes', 'daftarTahun'));
     }
 
     public function create()

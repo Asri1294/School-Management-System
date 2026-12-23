@@ -12,6 +12,16 @@
             <div class="pesan-galat">{{ session('error') }}</div>
         @endif
 
+        <form method="GET" action="{{ route('classes.index') }}" class="bar-saring">
+            <input type="text" name="cari" value="{{ request('cari') }}" placeholder="Cari nama kelas" autofocus>
+            @include('partials.tombol-cari', ['alamat' => route('classes.index')])
+            <select name="tahun" onchange="this.form.submit()">
+                <option value="">Tahun ajaran</option>
+                @foreach ($daftarTahun as $tahun)
+                    <option value="{{ $tahun }}" @selected(request('tahun') === $tahun)>{{ $tahun }}</option>
+                @endforeach
+            </select>
+        </form>
         <div class="bar-alat">
             <span class="total-data">Total: {{ number_format($classes->count(), 0, ',', '.') }} kelas</span>
 
@@ -56,7 +66,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="{{ auth()->user()->role === 'admin' ? 5 : 4 }}">Belum ada data kelas.</td>
+                            <td colspan="{{ auth()->user()->role === 'admin' ? 5 : 4 }}">Data kelas tidak ditemukan.</td>
                         </tr>
                     @endforelse
                 </tbody>

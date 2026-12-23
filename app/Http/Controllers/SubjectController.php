@@ -8,15 +8,30 @@ use Illuminate\Validation\Rule;
 
 class SubjectController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $subjects = Subject::where('archived', 0)
+        $cari = trim((string) $request->query('cari'));
+
+        $query = Subject::where('archived', 0)
             ->with(['teachers' => function ($query) {
                 $query->where('tbl_teachers.archived', 0)
                     ->orderBy('tbl_teachers.full_name');
-            }])
-            ->orderBy('name')
-            ->get();
+            }]);
+
+        if ($cari !== '') {
+            $query->where(function ($q) use ($cari) {
+                $q->where('code', 'like', "%{$cari}%")
+                    ->orWhere('name', 'like', "%{$cari}%");
+            });
+        }
+
+        match ($request->query('urut')) {
+            'za' => $query->orderByDesc('name'),
+            'kode' => $query->orderBy('code'),
+            default => $query->orderBy('name'),
+        };
+
+        $subjects = $query->get();
 
         return view('subjects.index', compact('subjects'));
     }

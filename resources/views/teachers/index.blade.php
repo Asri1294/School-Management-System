@@ -9,6 +9,14 @@
             <div class="pesan-sukses">{{ session('success') }}</div>
         @endif
 
+        <form method="GET" action="{{ route('teachers.index') }}" class="bar-saring">
+            <input type="text" name="cari" value="{{ request('cari') }}" placeholder="Cari nama atau NIP" autofocus>
+            @include('partials.tombol-cari', ['alamat' => route('teachers.index')])
+            <select name="urut" onchange="this.form.submit()">
+                <option value="">Nama A-Z</option>
+                <option value="za" @selected(request('urut') === 'za')>Nama Z-A</option>
+            </select>
+        </form>
         <div class="bar-alat">
             <span class="total-data">Total: {{ number_format($teachers->count(), 0, ',', '.') }} guru</span>
         @if (auth()->user()->role === 'admin')
@@ -64,7 +72,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="{{ auth()->user()->role === 'admin' ? 7 : 6 }}">Belum ada data guru.</td>
+                            <td colspan="{{ auth()->user()->role === 'admin' ? 7 : 6 }}">Data guru tidak ditemukan.</td>
                         </tr>
                     @endforelse
                 </tbody>
