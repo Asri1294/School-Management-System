@@ -508,3 +508,6 @@
 .tabel-pengampu .angka { text-align: right; white-space: nowrap; }
 @media (max-width: 1100px) { .dashboard-bawah.dua-kolom { grid-template-columns: minmax(0, 1fr); } }
 
+/* Diagram memenuhi lebar kotaknya */
+.dua-kolom .grafik { width: 100%; align-self: stretch; justify-content: space-evenly; gap: 12px; }
+.dua-kolom .grafik-kolom { flex: 1; max-width: 80px; }
