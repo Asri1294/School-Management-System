@@ -1,11 +1,6 @@
 const tombolMenu = document.getElementById('tombol-menu');
 const layarSempit = window.matchMedia('(max-width: 768px)');
 
-// Ingat pilihan di layar lebar
-if (localStorage.getItem('menu') === 'tutup') {
-    document.body.classList.add('menu-tutup');
-}
-
 tombolMenu.addEventListener('click', function () {
     if (layarSempit.matches) {
         document.body.classList.toggle('menu-buka');
