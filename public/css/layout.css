@@ -489,3 +489,12 @@
     .tabel-data th, .tabel-data td { padding: 5px 8px; }
     .tabel-data tr { break-inside: avoid; }
 }
+
+/* ===== Efek sorot tombol ===== */
+.tombol-utama, .tombol-batal { font-family: inherit; }
+.tombol-utama:hover { background: #1d4ed8; }
+.tombol-batal:hover { background: #dbeafe; }
+.tombol-ikon:hover { background: #1d4ed8; }
+.tombol-reset:hover { background: #cbd5e1; }
+.bar-saring select:hover { border-color: #2563eb; cursor: pointer; }
+.bar-alat .aksi-grup { gap: 12px; flex-wrap: wrap; }

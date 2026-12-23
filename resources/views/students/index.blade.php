@@ -7,6 +7,7 @@
         <h1 class="judul-halaman">Daftar Siswa</h1>
         @php $kelasDipilih = $classes->firstWhere('id', request('kelas')); @endphp
         <p class="info-cetak">
+            Sistem Manajemen Sekolah<br>
             {{ $kelasDipilih ? $kelasDipilih->name . ' (' . $kelasDipilih->academic_year . ')' : 'Semua kelas' }}
             - Dicetak {{ now('Asia/Makassar')->translatedFormat('j F Y') }}
         </p>
