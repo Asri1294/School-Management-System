@@ -5,6 +5,11 @@
 @section('content')
     <div class="temp-card">
         <h1 class="judul-halaman">Daftar Siswa</h1>
+        @php $kelasDipilih = $classes->firstWhere('id', request('kelas')); @endphp
+        <p class="info-cetak">
+            {{ $kelasDipilih ? $kelasDipilih->name . ' (' . $kelasDipilih->academic_year . ')' : 'Semua kelas' }}
+            - Dicetak {{ now('Asia/Makassar')->translatedFormat('j F Y') }}
+        </p>
         @if (session('success'))
             <div class="pesan-sukses">{{ session('success') }}</div>
         @endif
@@ -52,9 +57,12 @@
         <div class="bar-alat">
             <span class="total-data">Total: {{ number_format($students->count(), 0, ',', '.') }} siswa</span>
 
-            @if (auth()->user()->role === 'admin')
-                <a href="{{ route('students.create') }}" class="tombol-tambah">+ Tambah Siswa</a>
-            @endif
+            <div class="aksi-grup">
+                <button type="button" class="tombol-batal tombol-cetak" onclick="window.print()">Cetak</button>
+                @if (auth()->user()->role === 'admin')
+                    <a href="{{ route('students.create') }}" class="tombol-tambah">+ Tambah Siswa</a>
+                @endif
+            </div>
         </div>
 
         <div class="tabel-bungkus">

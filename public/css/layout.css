@@ -473,3 +473,19 @@
 }
 
 @media (max-width: 600px) { .tombol-menu { margin-right: auto; } }
+
+/* ===== Cetak ===== */
+.info-cetak { display: none; }
+
+@media print {
+    .sidebar, .topbar, .bilah-jejak, .bar-saring, .tombol-cetak, .tombol-tambah, .pesan-sukses, .kolom-aksi { display: none !important; }
+    body { background: #ffffff; }
+    body .konten-utama { margin-left: 0; }
+    .isi-halaman { padding: 0; }
+    .temp-card { max-width: none; margin: 0; padding: 0; box-shadow: none; border: none; }
+    .info-cetak { display: block; margin: 0 0 8px; }
+    .tabel-bungkus { overflow: visible; }
+    .tabel-data { font-size: 12px; }
+    .tabel-data th, .tabel-data td { padding: 5px 8px; }
+    .tabel-data tr { break-inside: avoid; }
+}
