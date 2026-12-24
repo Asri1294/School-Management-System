@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Schedule;
 use App\Models\SchoolClass;
 use App\Models\Student;
 use App\Models\Subject;
@@ -44,7 +45,8 @@ class DashboardController extends Controller
         }
 
         $student = null;
-        $mapelSekolah = collect();
+        $jadwal = collect();
+        $semester = null;
 
         if (auth()->user()->role === 'student') {
             $student = Student::join('tbl_classes', 'tbl_students.class_id', '=', 'tbl_classes.id')
@@ -52,12 +54,24 @@ class DashboardController extends Controller
                 ->where('tbl_students.archived', 0)
                 ->select('tbl_students.*', 'tbl_classes.name as class_name', 'tbl_classes.academic_year')
                 ->first();
-                
-            $mapelSekolah = Subject::where('archived', 0)
-                ->orderBy('name')
-                ->get();
+
+            if ($student) {
+                // Ambil semester terbaru yang sudah punya jadwal
+                $semester = Schedule::where('class_id', $student->class_id)
+                    ->where('archived', 0)
+                    ->max('semester');
+
+                $jadwal = Schedule::with('subject')
+                    ->where('class_id', $student->class_id)
+                    ->where('semester', $semester)
+                    ->where('archived', 0)
+                    ->orderBy('day')
+                    ->orderBy('start_time')
+                    ->get()
+                    ->groupBy('day');
+            }
         }
 
-                return view('dashboard.index', compact('summary', 'student', 'perKelas', 'pengampu', 'mapelSekolah'));
+        return view('dashboard.index', compact('summary', 'student', 'perKelas', 'pengampu', 'jadwal', 'semester'));
     }
 }

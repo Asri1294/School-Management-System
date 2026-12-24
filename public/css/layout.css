@@ -519,3 +519,15 @@
     .daftar-label { min-width: 320px; }
 }
 
+/* Jadwal pelajaran siswa */
+.jadwal-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+    gap: 16px;
+}
+
+.jadwal-jam {
+    white-space: nowrap;
+    width: 1%;
+}
+
