@@ -33,6 +33,19 @@
                 <tr><th>Tanggal Lahir</th><td>{{ $student->date_of_birth?->translatedFormat('j M Y') ?? '-' }}</td></tr>
                 <tr><th>Status</th><td>{{ $student->status === 'active' ? 'Aktif' : 'Pindah' }}</td></tr>
             </table>
+            
+            <h2>Daftar Mata Pelajaran Sekolah</h2>
+            <table class="tabel-pengampu">
+                <tr><th>Kode</th><th>Mata Pelajaran</th></tr>
+                @forelse ($mapelSekolah as $mapel)
+                    <tr>
+                        <td>{{ $mapel->code }}</td>
+                        <td>{{ $mapel->name }}</td>
+                    </tr>
+                @empty
+                    <tr><td colspan="2">Belum ada data mata pelajaran.</td></tr>
+                @endforelse
+            </table>
         @else
             <p class="note">Data siswa untuk akun ini belum tersedia.</p>
         @endif

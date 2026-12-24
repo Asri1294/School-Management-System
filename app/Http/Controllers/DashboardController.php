@@ -44,6 +44,7 @@ class DashboardController extends Controller
         }
 
         $student = null;
+        $mapelSekolah = collect();
 
         if (auth()->user()->role === 'student') {
             $student = Student::join('tbl_classes', 'tbl_students.class_id', '=', 'tbl_classes.id')
@@ -51,8 +52,12 @@ class DashboardController extends Controller
                 ->where('tbl_students.archived', 0)
                 ->select('tbl_students.*', 'tbl_classes.name as class_name', 'tbl_classes.academic_year')
                 ->first();
+                
+            $mapelSekolah = Subject::where('archived', 0)
+                ->orderBy('name')
+                ->get();
         }
 
-        return view('dashboard.index', compact('summary', 'student', 'perKelas', 'pengampu'));
+                return view('dashboard.index', compact('summary', 'student', 'perKelas', 'pengampu', 'mapelSekolah'));
     }
 }
