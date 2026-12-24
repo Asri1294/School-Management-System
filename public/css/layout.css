@@ -520,14 +520,46 @@
 }
 
 /* Jadwal pelajaran siswa */
+.jadwal-kartu { margin-top: 20px; }
+
 .jadwal-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
     gap: 16px;
 }
 
-.jadwal-jam {
-    white-space: nowrap;
-    width: 1%;
+.jadwal-hari {
+    border: 1px solid #dbe3f0;
+    border-radius: 12px;
+    overflow: hidden;
 }
+
+.jadwal-kepala {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 14px;
+    background: #e8eefc;
+    color: #1e3a8a;
+    font-weight: 700;
+}
+
+.jadwal-hari ul { list-style: none; margin: 0; padding: 0; }
+
+.jadwal-hari li {
+    display: flex;
+    gap: 12px;
+    padding: 10px 14px;
+    border-top: 1px solid #eef1f6;
+}
+
+.jadwal-jam { white-space: nowrap; font-weight: 600; color: #1e3a8a; }
+
+.jadwal-kegiatan { background: #f7f8fb; color: #6b7280; }
+.jadwal-kegiatan .jadwal-jam { color: #6b7280; }
+
+.hari-ini { border: 2px solid #2563eb; }
+.hari-ini .jadwal-kepala { background: #2563eb; color: #ffffff; }
+
+.jadwal-tanda { font-size: 14px; font-weight: 600; }
 

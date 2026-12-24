@@ -33,11 +33,13 @@
                 <tr><th>Tanggal Lahir</th><td>{{ $student->date_of_birth?->translatedFormat('j M Y') ?? '-' }}</td></tr>
                 <tr><th>Status</th><td>{{ $student->status === 'active' ? 'Aktif' : 'Pindah' }}</td></tr>
             </table>
-            @include('partials.jadwal')
         @else
             <p class="note">Data siswa untuk akun ini belum tersedia.</p>
         @endif
     </div>
+    @if ($student)
+        @include('partials.jadwal')
+    @endif
 
     @if ($summary)
         <div class="dashboard-bawah dua-kolom">
