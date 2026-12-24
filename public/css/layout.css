@@ -511,3 +511,11 @@
 /* Diagram memenuhi lebar kotaknya */
 .dua-kolom .grafik { width: 100%; align-self: stretch; justify-content: space-evenly; gap: 12px; }
 .dua-kolom .grafik-kolom { flex: 1; max-width: 80px; }
+
+/* Rapikan tombol dan label di layar ponsel */
+@media (max-width: 600px) {
+    .bar-alat { flex-wrap: wrap; }
+    .bar-alat .aksi-grup { width: 100%; justify-content: flex-start; }
+    .daftar-label { min-width: 320px; }
+}
+

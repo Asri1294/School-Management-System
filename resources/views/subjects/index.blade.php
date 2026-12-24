@@ -5,6 +5,10 @@
 @section('content')
     <div class="temp-card">
         <h1 class="judul-halaman">Daftar Mata Pelajaran</h1>
+        <p class="info-cetak">
+            Sistem Manajemen Sekolah<br>
+            Dicetak {{ now('Asia/Makassar')->translatedFormat('j F Y') }}
+        </p>
         @if (session('success'))
             <div class="pesan-sukses">{{ session('success') }}</div>
         @endif
@@ -23,10 +27,12 @@
         </form>
         <div class="bar-alat">
             <span class="total-data">Total: {{ number_format($subjects->count(), 0, ',', '.') }} mata pelajaran</span>
-
-            @if (auth()->user()->role === 'admin')
-                <a href="{{ route('subjects.create') }}" class="tombol-tambah">+ Tambah Mata Pelajaran</a>
-            @endif
+            <div class="aksi-grup">
+                <button type="button" class="tombol-batal tombol-cetak" onclick="window.print()">Cetak</button>
+                @if (auth()->user()->role === 'admin')
+                    <a href="{{ route('subjects.create') }}" class="tombol-tambah">+ Tambah Mata Pelajaran</a>
+                @endif
+            </div>
         </div>
 
         <div class="tabel-bungkus">
