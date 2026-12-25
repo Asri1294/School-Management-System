@@ -1,12 +1,20 @@
 @php $hariIni = now('Asia/Makassar')->dayOfWeekIso; @endphp
 
 <div class="temp-card jadwal-kartu">
-    <h2>Jadwal Pelajaran</h2>
-
     @if ($jadwal->isEmpty())
+        <h2>Jadwal Pelajaran</h2>
         <p class="note">Jadwal untuk kelas ini belum tersedia.</p>
     @else
-        <p class="note">Semester {{ $semester }}, tahun ajaran {{ $student->academic_year }}</p>
+        <div class="jadwal-judul">
+            <div>
+                <h2>Jadwal Pelajaran</h2>
+                <p class="note">Semester {{ $semester }}, tahun ajaran {{ $student->academic_year }}</p>
+            </div>
+            <div class="jadwal-legenda" aria-hidden="true">
+                <span><i class="titik-mapel"></i>Mata Pelajaran</span>
+                <span><i class="titik-kegiatan"></i>Kegiatan / Istirahat</span>
+            </div>
+        </div>
 
         <div class="jadwal-grid">
             @foreach ([1 => 'Senin', 2 => 'Selasa', 3 => 'Rabu', 4 => 'Kamis', 5 => 'Jumat', 6 => 'Sabtu'] as $nomor => $namaHari)
@@ -19,12 +27,21 @@
                     </div>
                     <ul>
                         @forelse ($jadwal->get($nomor, []) as $baris)
-                            <li class="{{ $baris->subject ? '' : 'jadwal-kegiatan' }}">
+                            @php
+                                $namaBaris = $baris->subject->name ?? $baris->activity;
+                                $kelasBaris = 'jadwal-mapel';
+                                if (! $baris->subject) {
+                                    $kelasBaris = stripos((string) $baris->activity, 'istirahat') !== false
+                                        ? 'jadwal-kegiatan jadwal-istirahat'
+                                        : 'jadwal-kegiatan';
+                                }
+                            @endphp
+                            <li class="{{ $kelasBaris }}">
                                 <span class="jadwal-jam">{{ str_replace(':', '.', substr($baris->start_time, 0, 5)) }}-{{ str_replace(':', '.', substr($baris->end_time, 0, 5)) }}</span>
-                                <span>{{ $baris->subject->name ?? $baris->activity }}</span>
+                                <span class="jadwal-nama">{{ $namaBaris }}</span>
                             </li>
                         @empty
-                            <li>Tidak ada jadwal.</li>
+                            <li class="jadwal-kosong">Tidak ada jadwal.</li>
                         @endforelse
                     </ul>
                 </div>
