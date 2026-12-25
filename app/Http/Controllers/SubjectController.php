@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Subject;
+use App\Models\Schedule;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 
@@ -99,6 +100,15 @@ class SubjectController extends Controller
                 ->with('error', "Mata pelajaran tidak bisa dihapus karena masih dipakai {$jumlahGuru} guru.");
         }
 
+        $jumlahJadwal = Schedule::where('subject_id', $subject->id)
+            ->where('archived', 0)
+            ->count();
+
+        if ($jumlahJadwal > 0) {
+            return redirect()->route('subjects.index')
+                ->with('error', "Mata pelajaran tidak bisa dihapus karena masih ada di {$jumlahJadwal} jadwal.");
+        }
+        
         $subject->update(['archived' => true]);
 
         return redirect()->route('subjects.index')

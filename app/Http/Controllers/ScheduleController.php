@@ -80,6 +80,8 @@ class ScheduleController extends Controller
             'classes' => SchoolClass::where('archived', 0)->orderBy('name')->get(),
             'subjects' => Subject::where('archived', 0)->orderBy('name')->get(),
             'namaHari' => $this->namaHari,
+            'kegiatan' => Schedule::where('archived', 0)->whereNotNull('activity')
+                ->distinct()->orderBy('activity')->pluck('activity'),
         ];
     }
 

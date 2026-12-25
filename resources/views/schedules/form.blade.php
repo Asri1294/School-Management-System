@@ -57,6 +57,11 @@
 <div class="form-baris">
     <label for="activity">Kegiatan</label>
     <input type="text" id="activity" name="activity" class="form-input" maxlength="50" placeholder="Contoh: Istirahat"
-        value="{{ old('activity', $schedule->activity) }}">
+        list="daftar-kegiatan" autocomplete="off" value="{{ old('activity', $schedule->activity) }}">
+    <datalist id="daftar-kegiatan">
+        @foreach ($kegiatan as $item)
+            <option value="{{ $item }}"></option>
+        @endforeach
+    </datalist>
     @error('activity') <div class="form-error">{{ $message }}</div> @enderror
 </div>
