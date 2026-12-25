@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\SchoolClass;
 use App\Models\Student;
+use App\Models\Schedule;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
@@ -112,6 +113,15 @@ class ClassController extends Controller
         if ($jumlahSiswa > 0) {
             return redirect()->route('classes.index')
                 ->with('error', "Kelas tidak bisa dihapus karena masih memiliki {$jumlahSiswa} siswa.");
+        }
+
+        $jumlahJadwal = Schedule::where('class_id', $schoolClass->id)
+            ->where('archived', 0)
+            ->count();
+
+        if ($jumlahJadwal > 0) {
+            return redirect()->route('classes.index')
+                ->with('error', "Kelas tidak bisa dihapus karena masih memiliki {$jumlahJadwal} jadwal.");
         }
 
         $schoolClass->update(['archived' => true]);
