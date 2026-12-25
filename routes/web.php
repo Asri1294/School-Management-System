@@ -7,6 +7,7 @@ use App\Http\Controllers\SubjectController;
 use App\Http\Controllers\ClassController;
 use App\Http\Controllers\TeacherController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\ScheduleController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
@@ -31,6 +32,7 @@ Route::middleware(['auth', 'active'])->group(function () {
         Route::get('/subjects', [SubjectController::class, 'index'])->name('subjects.index');
         Route::get('/classes', [ClassController::class, 'index'])->name('classes.index');
         Route::get('/teachers', [TeacherController::class, 'index'])->name('teachers.index');
+        Route::get('/schedules', [ScheduleController::class, 'index'])->name('schedules.index');
     });
     Route::middleware('role:admin')->group(function () {
         Route::get('/students/create', [StudentController::class, 'create'])->name('students.create');
@@ -53,5 +55,10 @@ Route::middleware(['auth', 'active'])->group(function () {
         Route::get('/teachers/{teacher}/edit', [TeacherController::class, 'edit'])->name('teachers.edit');
         Route::put('/teachers/{teacher}', [TeacherController::class, 'update'])->name('teachers.update');
         Route::delete('/teachers/{teacher}', [TeacherController::class, 'destroy'])->name('teachers.destroy');
+        Route::get('/schedules/create', [ScheduleController::class, 'create'])->name('schedules.create');
+        Route::post('/schedules', [ScheduleController::class, 'store'])->name('schedules.store');
+        Route::get('/schedules/{schedule}/edit', [ScheduleController::class, 'edit'])->name('schedules.edit');
+        Route::put('/schedules/{schedule}', [ScheduleController::class, 'update'])->name('schedules.update');
+        Route::delete('/schedules/{schedule}', [ScheduleController::class, 'destroy'])->name('schedules.destroy');
     });
 });

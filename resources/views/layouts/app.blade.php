@@ -65,6 +65,14 @@
                     </svg>
                     <span>Mata Pelajaran</span>
                 </a>
+
+                <a href="{{ route('schedules.index') }}" class="menu-item {{ request()->routeIs('schedules.*') ? 'aktif' : '' }}">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="5" width="18" height="16" rx="2"/>
+                        <path d="M3 10h18M8 3v4M16 3v4"/>
+                    </svg>
+                    <span>Jadwal</span>
+                </a>
             @endif
         </nav>
         <form action="{{ route('logout') }}" method="POST" class="sidebar-keluar">
@@ -122,6 +130,7 @@
                     'teachers' => 'Guru',
                     'classes' => 'Kelas',
                     'subjects' => 'Mata Pelajaran',
+                    'schedules' => 'Jadwal Pelajaran',
                 ];
                 [$modul, $aksi] = array_pad(explode('.', request()->route()->getName()), 2, null);
             @endphp
