@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Str;
 
 class Schedule extends Model
 {
@@ -21,5 +22,15 @@ class Schedule extends Model
     public function subject()
     {
         return $this->belongsTo(Subject::class, 'subject_id');
+    }
+
+    public function getRouteKey(): string
+    {
+        return $this->id . '-' . Str::slug($this->subject?->name ?? $this->activity);
+    }
+
+    public function resolveRouteBinding($value, $field = null)
+    {
+        return $this->where('id', (int) $value)->first();
     }
 }
