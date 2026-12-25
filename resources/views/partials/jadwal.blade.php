@@ -8,12 +8,14 @@
         <div class="jadwal-judul">
             <div>
                 <h2>Jadwal Pelajaran</h2>
+                <p class="info-cetak">Nama: {{ $student->full_name }} | {{ $student->class_name }} | NIS {{ $student->nis }}</p>
                 <p class="note">Semester {{ $semester }}, tahun ajaran {{ $student->academic_year }}</p>
             </div>
             <div class="jadwal-legenda" aria-hidden="true">
                 <span><i class="titik-mapel"></i>Mata Pelajaran</span>
                 <span><i class="titik-kegiatan"></i>Kegiatan / Istirahat</span>
             </div>
+            <button type="button" class="tombol-utama tombol-cetak" onclick="window.print()">Cetak Jadwal</button>
         </div>
 
         <div class="jadwal-grid">

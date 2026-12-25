@@ -976,3 +976,30 @@
         border: 1px solid #d1d5db;
     }
 }
+
+/* Cetak jadwal siswa */
+@media print {
+    body:has(.jadwal-kartu) .dash-kartu-atas { display: none; }
+    .jadwal-kartu { margin-top: 0; }
+    .jadwal-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .jadwal-hari, .hari-ini { border: 1px solid #9ca3af; box-shadow: none; break-inside: avoid; }
+    .hari-ini .jadwal-kepala { background: none; color: #1e3a8a; }
+    .jadwal-tanda { display: none; }
+    .jadwal-hari li { padding: 3px 6px; font-size: 11px; gap: 6px; }
+    .jadwal-kepala { padding: 4px 6px; font-size: 12px; }
+}
+
+/* Rapikan judul jadwal */
+.jadwal-judul {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: start;
+}
+.jadwal-judul .jadwal-legenda { grid-column: 1; grid-row: 2; }
+.jadwal-judul .tombol-cetak { grid-column: 2; grid-row: 1; }
+.jadwal-mapel .jadwal-nama { color: #1e3a8a; }
+@media (max-width: 600px) {
+    .jadwal-judul { grid-template-columns: 1fr; }
+    .jadwal-judul .tombol-cetak { grid-column: 1; grid-row: 3; justify-self: start; }
+}
+
