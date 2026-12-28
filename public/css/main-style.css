@@ -31,7 +31,7 @@ body {
     margin: 0 0 4px;
     font-size: 22px;
     text-align: center;
-    color: #2563eb;
+    color: #b91c1c;
 }
 
 .subtitle {
@@ -64,8 +64,8 @@ body {
 
 .form-group input:focus {
     outline: none;
-    border-color: #2563eb;
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    border-color: #b91c1c;
+    box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.15);
 }
 
 .required {
@@ -93,7 +93,7 @@ body {
     padding: 10px 16px;
     border: none;
     border-radius: 8px;
-    background: #2563eb;
+    background: #b91c1c;
     color: #ffffff;
     font-size: 15px;
     font-weight: 600;
@@ -101,7 +101,7 @@ body {
 }
 
 .btn:hover {
-    background: #1d4ed8;
+    background: #991b1b;
 }
 
 .btn-block {
@@ -132,7 +132,7 @@ body {
 }
 
 .stat-card {
-    background: #eff6ff;
+    background: #fef2f2;
     border-radius: 10px;
     padding: 16px;
     text-align: center;
@@ -142,7 +142,7 @@ body {
     display: block;
     font-size: 28px;
     font-weight: 700;
-    color: #2563eb;
+    color: #b91c1c;
 }
 
 .stat-label {
@@ -164,25 +164,25 @@ body {
     margin: 0 auto 8px;
 }
 
-a.stat-card { text-decoration: none; border: 1px solid #bfdbfe; }
-a.stat-card:hover { background: #dbeafe; }
+a.stat-card { text-decoration: none; border: 1px solid #fecaca; }
+a.stat-card:hover { background: #fee2e2; }
 .stat-ikon { display: block; font-size: 26px; }
 .grafik { display: flex; align-items: flex-end; gap: 8px; max-width: 560px; margin: 0 auto; }
 .grafik-kolom { flex: 1; min-width: 0; text-align: center; font-size: 13px; }
-.grafik-jalur { display: flex; align-items: flex-end; height: 180px; border-bottom: 2px solid #93c5fd; }
-.grafik-isi { width: 100%; background: #2563eb; border-radius: 6px 6px 0 0; }
+.grafik-jalur { display: flex; align-items: flex-end; height: 180px; border-bottom: 2px solid #fca5a5; }
+.grafik-isi { width: 100%; background: #b91c1c; border-radius: 6px 6px 0 0; }
 
 .dashboard-bawah { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
 .dashboard-bawah h2 { margin-top: 0; font-size: 18px; }
 @media (max-width: 900px) { .dashboard-bawah { grid-template-columns: 1fr; } }
 .grafik-jalur { flex-direction: column; justify-content: flex-end; align-items: center; }
 .grafik-isi { max-width: 44px; }
-.grafik-kolom:hover .grafik-isi { background: #1d4ed8; }
+.grafik-kolom:hover .grafik-isi { background: #991b1b; }
 
 /* Login split */
 body.login-page { padding: 0; align-items: stretch; }
 .login-bingkai { display: grid; grid-template-columns: 1fr 1fr; width: 100%; min-height: 100vh; background: #ffffff; }
-.login-samping { position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 40px 32px; text-align: center; background: linear-gradient(135deg, #1e3a8a, #2563eb); color: #ffffff; }
+.login-samping { position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 40px 32px; text-align: center; background: linear-gradient(135deg, #7f1d1d, #b91c1c); color: #ffffff; }
 .login-samping img { width: 80px; height: 80px; margin-bottom: 20px; background: #ffffff; border-radius: 16px; }
 .login-samping h2 { margin: 0 0 8px; font-size: 34px; }
 .login-samping p { margin: 0 0 4px; font-size: 17px; }

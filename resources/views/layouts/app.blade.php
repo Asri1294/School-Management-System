@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title') - SIM-SD</title>
-    <link rel="icon" type="image/svg+xml" href="{{ asset('img/icon-sim-sd.svg') }}">
+    <link rel="icon" type="image/svg+xml" href="{{ asset('img/icon-sim-sd1.svg') }}">
     <link rel="stylesheet" href="{{ asset('css/main-style.css') }}">
     <link rel="stylesheet" href="{{ asset('css/layout.css') }}">
 </head>
@@ -17,7 +17,7 @@
     </script>
     <aside class="sidebar">
         <div class="sidebar-brand">
-            <img src="{{ asset('img/icon-sim-sd.svg') }}" alt="Logo SIM-SD" width="44" height="44">
+            <img src="{{ asset('img/icon-sim-sd1.svg') }}" alt="Logo SIM-SD" width="44" height="44">
             <span>SIM-SD</span>
         </div>
 
