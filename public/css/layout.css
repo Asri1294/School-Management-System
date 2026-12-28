@@ -563,7 +563,7 @@
 
 .jadwal-tanda { font-size: 14px; font-weight: 600; }
 
-/* ===== Penyempurnaan Dashboard ===== */
+/* ===== Melengkapi Dashboard ===== */
 .dash-kartu-atas {
     overflow: hidden;
 }
@@ -659,6 +659,8 @@
 .dash-kartu-atas a.stat-card:hover {
     background: #ffffff;
     border-color: #93c5fd;
+    box-shadow: 0 10px 22px rgba(30, 58, 138, 0.12);
+    transform: translateY(-2px);
 }
 
 .dash-kartu-atas .stat-ikon {
