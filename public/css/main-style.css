@@ -178,3 +178,37 @@ a.stat-card:hover { background: #dbeafe; }
 .grafik-jalur { flex-direction: column; justify-content: flex-end; align-items: center; }
 .grafik-isi { max-width: 44px; }
 .grafik-kolom:hover .grafik-isi { background: #1d4ed8; }
+
+/* Login split */
+body.login-page { padding: 0; align-items: stretch; }
+.login-bingkai { display: grid; grid-template-columns: 1fr 1fr; width: 100%; min-height: 100vh; background: #ffffff; }
+.login-samping { position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 40px 32px; text-align: center; background: linear-gradient(135deg, #1e3a8a, #2563eb); color: #ffffff; }
+.login-samping img { width: 80px; height: 80px; margin-bottom: 20px; background: #ffffff; border-radius: 16px; }
+.login-samping h2 { margin: 0 0 8px; font-size: 34px; }
+.login-samping p { margin: 0 0 4px; font-size: 17px; }
+.login-samping > :not(.hiasan) { position: relative; z-index: 1; }
+.login-bingkai .login-card { align-self: center; justify-self: center; box-shadow: none; }
+
+/* Hiasan melayang */
+.hiasan { position: absolute; inset: 0; pointer-events: none; }
+.hiasan span { position: absolute; font-size: 30px; font-weight: 800; opacity: 0.35; animation: apungA 11s ease-in-out infinite alternate; }
+.hiasan span:nth-child(1) { left: 8%; top: 12%; }
+.hiasan span:nth-child(2) { left: 72%; top: 8%; animation-name: apungB; animation-duration: 14s; }
+.hiasan span:nth-child(3) { left: 40%; top: 20%; animation-name: apungC; animation-duration: 9s; }
+.hiasan span:nth-child(4) { left: 82%; top: 42%; animation-duration: 13s; animation-delay: -5s; }
+.hiasan span:nth-child(5) { left: 10%; top: 60%; animation-name: apungC; animation-duration: 15s; animation-delay: -3s; }
+.hiasan span:nth-child(6) { left: 68%; top: 72%; animation-name: apungB; animation-duration: 10s; animation-delay: -7s; }
+.hiasan span:nth-child(7) { left: 30%; top: 80%; animation-duration: 16s; animation-delay: -9s; }
+.hiasan span:nth-child(8) { left: 52%; top: 64%; animation-name: apungB; animation-duration: 12s; animation-delay: -2s; }
+@keyframes apungA { 33% { transform: translate(35px, -25px) rotate(12deg); } 66% { transform: translate(-20px, 30px) rotate(-10deg); } 100% { transform: translate(25px, 15px) rotate(6deg); } }
+@keyframes apungB { 25% { transform: translate(-30px, 20px) rotate(-14deg); } 60% { transform: translate(15px, 40px) rotate(8deg); } 100% { transform: translate(-35px, -20px) rotate(-4deg); } }
+@keyframes apungC { 40% { transform: translate(20px, 35px) rotate(15deg); } 75% { transform: translate(-40px, -10px) rotate(-12deg); } 100% { transform: translate(10px, -35px) rotate(5deg); } }
+@media (prefers-reduced-motion: reduce) { .hiasan span { animation: none; } }
+
+@media (max-width: 700px) {
+    .login-bingkai { grid-template-columns: 1fr; grid-template-rows: minmax(33vh, auto) 1fr; }
+    .login-samping { padding: 20px; }
+    .login-samping img { width: 48px; height: 48px; margin-bottom: 8px; }
+    .login-samping h2 { font-size: 22px; }
+    .login-bingkai .login-card { align-self: start; }
+}
