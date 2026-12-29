@@ -1,66 +1,144 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# School-Management-System (Sistem Manajemen Sekolah)
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+School-Management-System (SIM-SD) adalah aplikasi web untuk mengelola data siswa, guru, kelas, mata pelajaran, dan jadwal pelajaran di sekolah dasar.
 
-## About Laravel
+Aplikasi ini saya buat sebagai proyek akhir magang di GameLab, berupa simulasi dengan data rekaan.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Fitur
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+**Akun**
+- Login dan logout, dengan hak akses sesuai peran
+- Profil pengguna, termasuk foto profil (JPG/PNG, maksimal 2 MB)
+- Ganti kata sandi dengan memasukkan kata sandi lama
+- Akun yang diarsipkan otomatis dikeluarkan dari sistem
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+**Dashboard**
+- Admin dan guru: jumlah siswa, guru, kelas, dan mata pelajaran, grafik siswa per kelas, serta daftar guru pengampu
+- Siswa: data diri dan jadwal kelas, dengan penanda hari ini
 
-## Learning Laravel
+**Data sekolah**
+- Tambah, lihat, ubah, dan hapus data siswa, guru, kelas, mata pelajaran, dan jadwal
+- Pencarian, saringan, dan pengurutan pada data siswa, guru, kelas, dan mata pelajaran
+- Saringan jadwal berdasarkan kelas dan semester
+- Konfirmasi sebelum menghapus
+- Cetak daftar siswa, guru, kelas, mata pelajaran, serta jadwal siswa
+- Alamat halaman ubah memakai slug, dilengkapi breadcrumb
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Hak Akses
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+| Fitur | Admin | Guru | Siswa |
+|---|---|---|---|
+| Login, dashboard, dan profil | Ya | Ya | Ya |
+| Melihat data siswa, guru, kelas, mata pelajaran | Ya | Ya | Tidak |
+| Melihat jadwal | Ya | Ya | Kelasnya saja |
+| Menambah, mengubah, menghapus data | Ya | Tidak | Tidak |
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+Pembatasan diterapkan pada rute dengan middleware.
 
-## Laravel Sponsors
+## Aturan Data
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+- NIS, nama, dan kelas siswa wajib diisi
+- NIP boleh kosong, tetapi tidak boleh sama dengan guru lain
+- Kode mata pelajaran harus unik
+- Gabungan nama kelas dan tahun ajaran harus unik
+- Satu guru bisa mengampu beberapa mata pelajaran
+- Jadwal berisi mata pelajaran atau kegiatan, salah satu
+- Jam selesai harus sesudah jam mulai, dan jadwal satu kelas tidak boleh bentrok
+- Bahasa Inggris hanya dijadwalkan untuk kelas 3 sampai 6
+- Mata pelajaran dan kelas yang masih dipakai tidak bisa dihapus
+- Data yang dihapus diarsipkan (kolom `archived`), jadi masih tersimpan di database
 
-### Premium Partners
+## Teknologi/Tools
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
+- Laravel 12 dan PHP 8.3
+- MySQL (XAMPP)
+- Blade, HTML, CSS, dan JavaScript
+- Login dibuat sendiri, tanpa Laravel Breeze
+- Flatpickr untuk pilihan tanggal, disimpan lokal (tanpa CDN)
 
-## Contributing
+## Struktur Database
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Nama database: `school_management_system`
 
-## Code of Conduct
+| Tabel | Isi |
+|---|---|
+| `tbl_users` | Akun, peran, dan foto profil |
+| `tbl_students` | Data siswa |
+| `tbl_teachers` | Data guru |
+| `tbl_classes` | Kelas dan tahun ajaran |
+| `tbl_subjects` | Mata pelajaran |
+| `tbl_teacher_subjects` | Penghubung guru dan mata pelajaran |
+| `tbl_schedules` | Jadwal pelajaran dan kegiatan |
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Relasi:
+- `tbl_students` dan `tbl_teachers` terhubung ke `tbl_users` lewat `user_id`
+- `tbl_students` terhubung ke `tbl_classes` lewat `class_id`
+- `tbl_teachers` dan `tbl_subjects` terhubung lewat `tbl_teacher_subjects`
+- `tbl_schedules` terhubung ke `tbl_classes`, dan bila berisi pelajaran, ke `tbl_subjects`
 
-## Security Vulnerabilities
+## Cara Menjalankan
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Kebutuhan: PHP 8.3, Composer, XAMPP, dan Git. Internet diperlukan saat mengunduh.
 
-## License
+1. Nyalakan MySQL di XAMPP (Apache juga, untuk phpMyAdmin).
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+2. Unduh proyek.
+
+```
+git clone https://github.com/Asri1294/School-Management-System.git
+cd School-Management-System
+```
+
+3. Pasang pustaka.
+
+```
+composer install
+```
+
+4. Siapkan pengaturan.
+
+```
+copy .env.example .env
+php artisan key:generate
+```
+
+5. Buat database `school_management_system` di http://localhost/phpmyadmin. Pengaturan bawaan memakai pengguna `root` tanpa kata sandi. Sesuaikan `.env` bila MySQL Anda berbeda.
+
+6. Buat tabel dan isi data contoh.
+
+```
+php artisan migrate
+php artisan db:seed
+php artisan db:seed --class=ScheduleSeeder
+```
+
+Perhatian: `ScheduleSeeder` mengganti seluruh jadwal semester 1. Perubahan jadwal dari aplikasi akan hilang bila dijalankan lagi.
+
+7. Jalankan aplikasi, lalu buka http://127.0.0.1:8000
+
+```
+php artisan serve
+```
+
+## Akun Contoh
+
+Email dan kata sandi contoh untuk admin, guru, dan siswa ada di berkas seeder pada folder `database/seeders`. Akun ini hanya untuk pengujian lokal.
+
+## Folder Penting
+
+```
+app/Http/          controller dan middleware
+app/Models/        model
+database/          migration dan seeder
+public/            CSS, JavaScript, dan gambar
+resources/views/   tampilan Blade
+routes/web.php     rute
+```
+
+## Batasan dan Rencana Pengembangan
+
+- Akun siswa belum bisa dibuat dari aplikasi
+- Belum ada menu pengelolaan pengguna
+- Guru pengajar belum dicatat di jadwal, sehingga belum ada jadwal per guru
+- Belum ada impor data, absensi, serta pergantian tahun ajaran dan kelulusan
+- Masih dijalankan secara lokal, belum di hosting
