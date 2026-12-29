@@ -2,7 +2,7 @@
 
 School-Management-System (SIM-SD) adalah aplikasi web untuk mengelola data siswa, guru, kelas, mata pelajaran, dan jadwal pelajaran di sekolah dasar.
 
-Aplikasi ini saya buat sebagai proyek akhir magang di GameLab, berupa simulasi dengan data rekaan.
+Aplikasi ini dibuat sebagai proyek akhir magang di GameLab, berupa simulasi dengan data rekaan.
 
 ## Fitur
 
@@ -18,8 +18,8 @@ Aplikasi ini saya buat sebagai proyek akhir magang di GameLab, berupa simulasi d
 
 **Data sekolah**
 - Tambah, lihat, ubah, dan hapus data siswa, guru, kelas, mata pelajaran, dan jadwal
-- Pencarian, saringan, dan pengurutan pada data siswa, guru, kelas, dan mata pelajaran
-- Saringan jadwal berdasarkan kelas dan semester
+- Pencarian, filter, dan pengurutan pada data siswa, guru, kelas, dan mata pelajaran
+- Filter jadwal berdasarkan kelas dan semester
 - Konfirmasi sebelum menghapus
 - Cetak daftar siswa, guru, kelas, mata pelajaran, serta jadwal siswa
 - Alamat halaman ubah memakai slug, dilengkapi breadcrumb
@@ -84,20 +84,20 @@ Kebutuhan: PHP 8.3, Composer, XAMPP, dan Git. Internet diperlukan saat mengunduh
 
 2. Unduh proyek.
 
-```
+```bash
 git clone https://github.com/Asri1294/School-Management-System.git
 cd School-Management-System
 ```
 
 3. Pasang pustaka.
 
-```
+```bash
 composer install
 ```
 
 4. Siapkan pengaturan.
 
-```
+```bash
 copy .env.example .env
 php artisan key:generate
 ```
@@ -106,7 +106,7 @@ php artisan key:generate
 
 6. Buat tabel dan isi data contoh.
 
-```
+```bash
 php artisan migrate
 php artisan db:seed
 php artisan db:seed --class=ScheduleSeeder
@@ -116,7 +116,7 @@ Perhatian: `ScheduleSeeder` mengganti seluruh jadwal semester 1. Perubahan jadwa
 
 7. Jalankan aplikasi, lalu buka http://127.0.0.1:8000
 
-```
+```bash
 php artisan serve
 ```
 
