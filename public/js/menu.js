@@ -1,12 +1,12 @@
-const tombolMenu = document.getElementById('tombol-menu');
-const layarSempit = window.matchMedia('(max-width: 768px)');
+const menuButton = document.getElementById('menu-button');
+const narrowScreen = window.matchMedia('(max-width: 768px)');
 
-tombolMenu.addEventListener('click', function () {
-    if (layarSempit.matches) {
+menuButton.addEventListener('click', function () {
+    if (narrowScreen.matches) {
         document.body.classList.toggle('menu-buka');
     } else {
-        const tertutup = document.body.classList.toggle('menu-tutup');
-        localStorage.setItem('menu', tertutup ? 'tutup' : 'buka');
+        const isClosed = document.body.classList.toggle('menu-tutup');
+        localStorage.setItem('menu', isClosed ? 'closed' : 'open');
     }
 });
 

@@ -58,7 +58,7 @@
                                     <div class="aksi-grup">
                                         <a href="{{ route('schedules.edit', $schedule) }}" class="tombol-ubah">Ubah</a>
                                         <form action="{{ route('schedules.destroy', $schedule) }}" method="POST"
-                                            data-konfirmasi="Yakin ingin menghapus jadwal ini?">
+                                            data-confirm="Yakin ingin menghapus jadwal ini?">
                                             @csrf
                                             @method('DELETE')
                                             <button type="submit" class="tombol-hapus">Hapus</button>

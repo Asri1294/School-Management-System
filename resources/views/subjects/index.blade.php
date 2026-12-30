@@ -68,7 +68,7 @@
                                     <div class="aksi-grup">
                                         <a href="{{ route('subjects.edit', $subject) }}" class="tombol-ubah">Ubah</a>
                                         <form action="{{ route('subjects.destroy', $subject->id) }}" method="POST"
-                                            data-konfirmasi="Yakin ingin menghapus mata pelajaran ini?">
+                                            data-confirm="Yakin ingin menghapus mata pelajaran ini?">
                                             @csrf
                                             @method('DELETE')
                                             <button type="submit" class="tombol-hapus">Hapus</button>

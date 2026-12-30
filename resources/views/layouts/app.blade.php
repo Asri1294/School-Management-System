@@ -11,7 +11,7 @@
 <body>
 
     <script>
-        if (localStorage.getItem('menu') === 'tutup') {
+        if (localStorage.getItem('menu') === 'closed') {
             document.body.classList.add('menu-tutup');
         }
     </script>
@@ -90,7 +90,7 @@
 
     <div class="konten-utama">
         <header class="topbar">
-        <button type="button" id="tombol-menu" class="ikon-tombol tombol-menu" title="Buka atau tutup menu" aria-label="Buka atau tutup menu">
+        <button type="button" id="menu-button" class="ikon-tombol tombol-menu" title="Buka atau tutup menu" aria-label="Buka atau tutup menu">
             <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
                 <path d="M4 6h16M4 12h16M4 18h16"/>
             </svg>
@@ -153,22 +153,22 @@
                     @endif
                 @endif
             </nav>
-                <div class="waktu" id="waktu"></div>
+                <div class="waktu" id="clock"></div>
             </div>
             @yield('content')
         </main>
     </div>
-    <dialog id="dialog-hapus" class="dialog-hapus">
+        <dialog id="confirm-dialog" class="dialog-hapus">
         <h2>Konfirmasi Hapus</h2>
-        <p id="dialog-teks"></p>
+        <p id="confirm-text"></p>
         <div class="dialog-tombol">
-            <button type="button" id="dialog-batal" class="tombol-batal" autofocus>Batal</button>
-            <button type="button" id="dialog-ya" class="tombol-hapus">Ya, hapus</button>
+            <button type="button" id="confirm-cancel" class="tombol-batal" autofocus>Batal</button>
+            <button type="button" id="confirm-yes" class="tombol-hapus">Ya, hapus</button>
         </div>
     </dialog>
-    <script src="{{ asset('js/sandi.js') }}"></script>
-    <script src="{{ asset('js/waktu.js') }}"></script>
-    <script src="{{ asset('js/konfirmasi.js') }}"></script>
+    <script src="{{ asset('js/password.js') }}"></script>
+    <script src="{{ asset('js/clock.js') }}"></script>
+    <script src="{{ asset('js/confirm.js') }}"></script>
     <script src="{{ asset('js/menu.js') }}"></script>
 </body>
 </html>
