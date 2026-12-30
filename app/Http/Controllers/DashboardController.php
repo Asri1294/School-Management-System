@@ -45,7 +45,7 @@ class DashboardController extends Controller
         }
 
         $student = null;
-        $jadwal = collect();
+        $schedulesByDay = collect();
         $semester = null;
 
         if (auth()->user()->role === 'student') {
@@ -61,7 +61,7 @@ class DashboardController extends Controller
                     ->where('archived', 0)
                     ->max('semester');
 
-                $jadwal = Schedule::with('subject')
+                $schedulesByDay = Schedule::with('subject')
                     ->where('class_id', $student->class_id)
                     ->where('semester', $semester)
                     ->where('archived', 0)
@@ -72,6 +72,6 @@ class DashboardController extends Controller
             }
         }
 
-        return view('dashboard.index', compact('summary', 'student', 'perKelas', 'pengampu', 'jadwal', 'semester'));
+        return view('dashboard.index', compact('summary', 'student', 'perKelas', 'pengampu', 'schedulesByDay', 'semester'));
     }
 }

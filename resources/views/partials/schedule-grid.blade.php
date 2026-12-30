@@ -1,7 +1,7 @@
-@php $hariIni = now('Asia/Makassar')->dayOfWeekIso; @endphp
+@php $today = now('Asia/Makassar')->dayOfWeekIso; @endphp
 
 <div class="temp-card jadwal-kartu">
-    @if ($jadwal->isEmpty())
+    @if ($schedulesByDay->isEmpty())
         <h2>Jadwal Pelajaran</h2>
         <p class="note">Jadwal untuk kelas ini belum tersedia.</p>
     @else
@@ -19,28 +19,28 @@
         </div>
 
         <div class="jadwal-grid">
-            @foreach ([1 => 'Senin', 2 => 'Selasa', 3 => 'Rabu', 4 => 'Kamis', 5 => 'Jumat', 6 => 'Sabtu'] as $nomor => $namaHari)
-                <div class="jadwal-hari {{ $nomor === $hariIni ? 'hari-ini' : '' }}">
+            @foreach ([1 => 'Senin', 2 => 'Selasa', 3 => 'Rabu', 4 => 'Kamis', 5 => 'Jumat', 6 => 'Sabtu'] as $dayNumber => $dayName)
+                <div class="jadwal-hari {{ $dayNumber === $today ? 'hari-ini' : '' }}">
                     <div class="jadwal-kepala">
-                        <span>{{ $namaHari }}</span>
-                        @if ($nomor === $hariIni)
+                        <span>{{ $dayName }}</span>
+                        @if ($dayNumber === $today)
                             <span class="jadwal-tanda">Hari ini</span>
                         @endif
                     </div>
                     <ul>
-                        @forelse ($jadwal->get($nomor, []) as $baris)
+                        @forelse ($schedulesByDay->get($dayNumber, []) as $row)
                             @php
-                                $namaBaris = $baris->subject->name ?? $baris->activity;
-                                $kelasBaris = 'jadwal-mapel';
-                                if (! $baris->subject) {
-                                    $kelasBaris = stripos((string) $baris->activity, 'istirahat') !== false
+                                $itemName = $row->subject->name ?? $row->activity;
+                                $rowClass = 'jadwal-mapel';
+                                if (! $row->subject) {
+                                    $rowClass = stripos((string) $row->activity, 'istirahat') !== false
                                         ? 'jadwal-kegiatan jadwal-istirahat'
                                         : 'jadwal-kegiatan';
                                 }
                             @endphp
-                            <li class="{{ $kelasBaris }}">
-                                <span class="jadwal-jam">{{ str_replace(':', '.', substr($baris->start_time, 0, 5)) }}-{{ str_replace(':', '.', substr($baris->end_time, 0, 5)) }}</span>
-                                <span class="jadwal-nama">{{ $namaBaris }}</span>
+                            <li class="{{ $rowClass }}">
+                                <span class="jadwal-jam">{{ str_replace(':', '.', substr($row->start_time, 0, 5)) }}-{{ str_replace(':', '.', substr($row->end_time, 0, 5)) }}</span>
+                                <span class="jadwal-nama">{{ $itemName }}</span>
                             </li>
                         @empty
                             <li class="jadwal-kosong">Tidak ada jadwal.</li>

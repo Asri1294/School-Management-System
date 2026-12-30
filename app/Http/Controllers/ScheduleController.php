@@ -11,26 +11,26 @@ use Illuminate\Validation\ValidationException;
 
 class ScheduleController extends Controller
 {
-    private array $namaHari = [1 => 'Senin', 2 => 'Selasa', 3 => 'Rabu', 4 => 'Kamis', 5 => 'Jumat', 6 => 'Sabtu'];
+    private array $dayNames = [1 => 'Senin', 2 => 'Selasa', 3 => 'Rabu', 4 => 'Kamis', 5 => 'Jumat', 6 => 'Sabtu'];
 
     public function index(Request $request)
     {
         $classes = SchoolClass::where('archived', 0)->orderBy('name')->get();
-        $kelas = (int) $request->query('kelas', $classes->first()?->id);
-        $semesterAwal = Schedule::where('archived', 0)->max('semester') ?? 1;
-        $semester = (int) $request->query('semester', $semesterAwal);
+        $classId = (int) $request->query('kelas', $classes->first()?->id);
+        $latestSemester = Schedule::where('archived', 0)->max('semester') ?? 1;
+        $semester = (int) $request->query('semester', $latestSemester);
 
         $schedules = Schedule::with('subject')
             ->where('archived', 0)
-            ->where('class_id', $kelas)
+            ->where('class_id', $classId)
             ->where('semester', $semester)
             ->orderBy('day')
             ->orderBy('start_time')
             ->get();
 
-        $namaHari = $this->namaHari;
+        $dayNames = $this->dayNames;
 
-        return view('schedules.index', compact('classes', 'kelas', 'semester', 'schedules', 'namaHari'));
+        return view('schedules.index', compact('classes', 'classId', 'semester', 'schedules', 'dayNames'));
     }
 
     public function create(Request $request)
@@ -40,60 +40,60 @@ class ScheduleController extends Controller
             'semester' => $request->query('semester', 1),
         ]);
 
-        return view('schedules.add', $this->dataForm($schedule));
+        return view('schedules.add', $this->formData($schedule));
     }
 
     public function store(Request $request)
     {
-        $schedule = Schedule::create($this->periksa($request));
+        $schedule = Schedule::create($this->validateSchedule($request));
 
-        return $this->kembali($schedule, 'Jadwal berhasil ditambahkan.');
+        return $this->redirectToIndex($schedule, 'Jadwal berhasil ditambahkan.');
     }
 
     public function edit(Schedule $schedule)
     {
         abort_if($schedule->archived, 404);
 
-        return view('schedules.edit', $this->dataForm($schedule));
+        return view('schedules.edit', $this->formData($schedule));
     }
 
     public function update(Request $request, Schedule $schedule)
     {
         abort_if($schedule->archived, 404);
 
-        $schedule->update($this->periksa($request, $schedule->id));
+        $schedule->update($this->validateSchedule($request, $schedule->id));
 
-        return $this->kembali($schedule, 'Jadwal berhasil diperbarui.');
+        return $this->redirectToIndex($schedule, 'Jadwal berhasil diperbarui.');
     }
 
     public function destroy(Schedule $schedule)
     {
         $schedule->update(['archived' => true]);
 
-        return $this->kembali($schedule, 'Jadwal berhasil dihapus.');
+        return $this->redirectToIndex($schedule, 'Jadwal berhasil dihapus.');
     }
 
-    private function dataForm(Schedule $schedule): array
+    private function formData(Schedule $schedule): array
     {
         return [
             'schedule' => $schedule,
             'classes' => SchoolClass::where('archived', 0)->orderBy('name')->get(),
             'subjects' => Subject::where('archived', 0)->orderBy('name')->get(),
-            'namaHari' => $this->namaHari,
-            'kegiatan' => Schedule::where('archived', 0)->whereNotNull('activity')
+            'dayNames' => $this->dayNames,
+            'activities' => Schedule::where('archived', 0)->whereNotNull('activity')
                 ->distinct()->orderBy('activity')->pluck('activity'),
         ];
     }
 
-    private function kembali(Schedule $schedule, string $pesan)
+    private function redirectToIndex(Schedule $schedule, string $message)
     {
         return redirect()->route('schedules.index', [
             'kelas' => $schedule->class_id,
             'semester' => $schedule->semester,
-        ])->with('success', $pesan);
+        ])->with('success', $message);
     }
 
-    private function periksa(Request $request, ?int $abaikanId = null): array
+    private function validateSchedule(Request $request, ?int $ignoreId = null): array
     {
         $request->merge([
             'start_time' => str_replace('.', ':', (string) $request->input('start_time')),
@@ -127,26 +127,26 @@ class ScheduleController extends Controller
             ]);
         }
 
-        $bentrok = Schedule::where('archived', 0)
+        $hasConflict = Schedule::where('archived', 0)
             ->where('class_id', $data['class_id'])
             ->where('semester', $data['semester'])
             ->where('day', $data['day'])
             ->where('start_time', '<', $data['end_time'])
             ->where('end_time', '>', $data['start_time'])
-            ->when($abaikanId, fn ($q) => $q->where('id', '!=', $abaikanId))
+            ->when($ignoreId, fn ($q) => $q->where('id', '!=', $ignoreId))
             ->exists();
 
-        if ($bentrok) {
+        if ($hasConflict) {
             throw ValidationException::withMessages([
                 'start_time' => 'Jam ini bentrok dengan jadwal lain di kelas dan hari yang sama.',
             ]);
         }
 
         if (!empty($data['subject_id'])) {
-            $mapel = Subject::find($data['subject_id']);
-            $kelas = SchoolClass::find($data['class_id']);
+            $subject = Subject::find($data['subject_id']);
+            $schoolClass = SchoolClass::find($data['class_id']);
 
-            if ($mapel->code === 'BING' && preg_match('/^Kelas\s*[12](?!\d)/i', $kelas->name)) {
+            if ($subject->code === 'BING' && preg_match('/^Kelas\s*[12](?!\d)/i', $schoolClass->name)) {
                 throw ValidationException::withMessages([
                     'subject_id' => 'Bahasa Inggris hanya untuk kelas 3 sampai 6.',
                 ]);

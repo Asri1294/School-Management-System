@@ -83,7 +83,7 @@
     </div>
 
     @if ($student)
-        @include('partials.jadwal')
+        @include('partials.schedule-grid')
     @endif
 
     @if ($summary)

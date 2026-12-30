@@ -20,8 +20,8 @@
 <div class="form-baris">
     <label for="day">Hari <span class="form-wajib">*</span></label>
     <select id="day" name="day" class="form-input">
-        @foreach ($namaHari as $nomor => $nama)
-            <option value="{{ $nomor }}" @selected(old('day', $schedule->day) == $nomor)>{{ $nama }}</option>
+        @foreach ($dayNames as $dayNumber => $dayName)
+            <option value="{{ $dayNumber }}" @selected(old('day', $schedule->day) == $dayNumber)>{{ $dayName }}</option>
         @endforeach
     </select>
     @error('day') <div class="form-error">{{ $message }}</div> @enderror
@@ -57,9 +57,9 @@
 <div class="form-baris">
     <label for="activity">Kegiatan</label>
     <input type="text" id="activity" name="activity" class="form-input" maxlength="50" placeholder="Contoh: Istirahat"
-        list="daftar-kegiatan" autocomplete="off" value="{{ old('activity', $schedule->activity) }}">
-    <datalist id="daftar-kegiatan">
-        @foreach ($kegiatan as $item)
+        list="activity-list" autocomplete="off" value="{{ old('activity', $schedule->activity) }}">
+    <datalist id="activity-list">
+        @foreach ($activities as $item)
             <option value="{{ $item }}"></option>
         @endforeach
     </datalist>

@@ -10,9 +10,9 @@
         @endif
 
         <form method="GET" action="{{ route('schedules.index') }}" class="bar-saring">
-            <select name="kelas" aria-label="Kelas" onchange="this.form.submit()" autofocus>
+            <select name="class" aria-label="Kelas" onchange="this.form.submit()" autofocus>
                 @foreach ($classes as $class)
-                    <option value="{{ $class->id }}" @selected($kelas === $class->id)>
+                    <option value="{{ $class->id }}" @selected($classId === $class->id)>
                         {{ $class->name }} ({{ $class->academic_year }})
                     </option>
                 @endforeach
@@ -26,7 +26,7 @@
         <div class="bar-alat">
             <span class="total-data">Total: {{ number_format($schedules->count(), 0, ',', '.') }} jadwal</span>
             @if (auth()->user()->role === 'admin')
-                <a href="{{ route('schedules.create', ['kelas' => $kelas, 'semester' => $semester]) }}" class="tombol-tambah">+ Tambah Jadwal</a>
+                <a href="{{ route('schedules.create', ['kelas' => $classId, 'semester' => $semester]) }}" class="tombol-tambah">+ Tambah Jadwal</a>
             @endif
         </div>
 
@@ -47,7 +47,7 @@
                     @forelse ($schedules as $schedule)
                         <tr>
                             <td>{{ $loop->iteration }}</td>
-                            <td>{{ $namaHari[$schedule->day] }}</td>
+                            <td>{{ $dayNames[$schedule->day] }}</td>
                             <td>
                                 {{ str_replace(':', '.', substr($schedule->start_time, 0, 5)) }} -
                                 {{ str_replace(':', '.', substr($schedule->end_time, 0, 5)) }}
