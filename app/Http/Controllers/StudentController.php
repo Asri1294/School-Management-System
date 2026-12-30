@@ -85,7 +85,7 @@ class StudentController extends Controller
             ->with('success', 'Data siswa berhasil ditambahkan.');
     }
 
-        public function edit(Student $student)
+    public function edit(Student $student)
     {
         $classes = SchoolClass::where('archived', 0)
             ->orderBy('name')

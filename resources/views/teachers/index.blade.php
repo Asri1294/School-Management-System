@@ -15,9 +15,9 @@
 
         <form method="GET" action="{{ route('teachers.index') }}" class="bar-saring">
             <input type="text" name="cari" value="{{ request('cari') }}" placeholder="Cari nama atau NIP" autofocus>
-            @include('partials.tombol-cari', ['alamat' => route('teachers.index')])
+            @include('partials.search-button', ['url' => route('teachers.index')])
             <select name="urut" onchange="this.form.submit()">
-                <option value="">Nama A-Z</option>
+                <option value="">Urutkan</option>
                 <option value="za" @selected(request('urut') === 'za')>Nama Z-A</option>
             </select>
         </form>

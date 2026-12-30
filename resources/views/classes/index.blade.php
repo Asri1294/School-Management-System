@@ -19,7 +19,7 @@
 
         <form method="GET" action="{{ route('classes.index') }}" class="bar-saring">
             <input type="text" name="cari" value="{{ request('cari') }}" placeholder="Cari nama kelas" autofocus>
-            @include('partials.tombol-cari', ['alamat' => route('classes.index')])
+            @include('partials.search-button', ['url' => route('classes.index')])
             <select name="tahun" onchange="this.form.submit()">
                 <option value="">Tahun ajaran</option>
                 @foreach ($daftarTahun as $tahun)
