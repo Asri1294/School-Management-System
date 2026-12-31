@@ -3,16 +3,16 @@
 @section('title', 'Ubah Kelas')
 
 @section('content')
-    <div class="temp-card kartu-form">
-        <h1 class="judul-halaman">Ubah Kelas</h1>
-        <p class="catatan-form"><span class="form-wajib">*</span> wajib diisi</p>
+    <div class="temp-card form-card">
+        <h1 class="page-title">Ubah Kelas</h1>
+        <p class="form-note"><span class="required-mark">*</span> wajib diisi</p>
 
         <form action="{{ route('classes.update', $schoolClass) }}" method="POST">
             @csrf
             @method('PUT')
 
-            <div class="form-baris">
-                <label for="name">Nama Kelas <span class="form-wajib">*</span></label>
+            <div class="form-row">
+                <label for="name">Nama Kelas <span class="required-mark">*</span></label>
                 <input type="text" id="name" name="name" class="form-input"
                     value="{{ old('name', $schoolClass->name) }}" placeholder="Contoh: Kelas 1" maxlength="50" autocomplete="off" autofocus>
                 @error('name')
@@ -20,8 +20,8 @@
                 @enderror
             </div>
 
-            <div class="form-baris">
-                <label for="academic_year">Tahun Ajaran <span class="form-wajib">*</span></label>
+            <div class="form-row">
+                <label for="academic_year">Tahun Ajaran <span class="required-mark">*</span></label>
                 <input type="text" id="academic_year" name="academic_year" class="form-input"
                     value="{{ old('academic_year', $schoolClass->academic_year) }}" placeholder="Contoh: 2026/2027" maxlength="9" autocomplete="off">
                 @error('academic_year')
@@ -29,9 +29,9 @@
                 @enderror
             </div>
 
-            <div class="form-aksi">
-                <button type="submit" class="tombol-utama">Simpan Perubahan</button>
-                <a href="{{ route('classes.index') }}" class="tombol-batal">Batal</a>
+            <div class="form-actions">
+                <button type="submit" class="button-primary">Simpan Perubahan</button>
+                <a href="{{ route('classes.index') }}" class="button-cancel">Batal</a>
             </div>
         </form>
     </div>

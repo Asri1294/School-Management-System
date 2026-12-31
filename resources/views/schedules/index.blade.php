@@ -4,12 +4,12 @@
 
 @section('content')
     <div class="temp-card">
-        <h1 class="judul-halaman">Jadwal Pelajaran</h1>
+        <h1 class="page-title">Jadwal Pelajaran</h1>
         @if (session('success'))
-            <div class="pesan-sukses">{{ session('success') }}</div>
+            <div class="alert-success">{{ session('success') }}</div>
         @endif
 
-        <form method="GET" action="{{ route('schedules.index') }}" class="bar-saring">
+        <form method="GET" action="{{ route('schedules.index') }}" class="filter-bar">
             <select name="class" aria-label="Kelas" onchange="this.form.submit()" autofocus>
                 @foreach ($classes as $class)
                     <option value="{{ $class->id }}" @selected($classId === $class->id)>
@@ -23,15 +23,15 @@
             </select>
         </form>
 
-        <div class="bar-alat">
-            <span class="total-data">Total: {{ number_format($schedules->count(), 0, ',', '.') }} jadwal</span>
+        <div class="toolbar">
+            <span class="total-count">Total: {{ number_format($schedules->count(), 0, ',', '.') }} jadwal</span>
             @if (auth()->user()->role === 'admin')
-                <a href="{{ route('schedules.create', ['class' => $classId, 'semester' => $semester]) }}" class="tombol-tambah">+ Tambah Jadwal</a>
+                <a href="{{ route('schedules.create', ['class' => $classId, 'semester' => $semester]) }}" class="button-add">+ Tambah Jadwal</a>
             @endif
         </div>
 
-        <div class="tabel-bungkus">
-            <table class="tabel-data">
+        <div class="table-wrapper">
+            <table class="data-table">
                 <thead>
                     <tr>
                         <th>No</th>
@@ -39,7 +39,7 @@
                         <th>Jam</th>
                         <th>Mata Pelajaran / Kegiatan</th>
                         @if (auth()->user()->role === 'admin')
-                            <th class="kolom-aksi">Aksi</th>
+                            <th class="action-column">Aksi</th>
                         @endif
                     </tr>
                 </thead>
@@ -54,14 +54,14 @@
                             </td>
                             <td>{{ $schedule->subject?->name ?? $schedule->activity }}</td>
                             @if (auth()->user()->role === 'admin')
-                                <td class="kolom-aksi">
-                                    <div class="aksi-grup">
-                                        <a href="{{ route('schedules.edit', $schedule) }}" class="tombol-ubah">Ubah</a>
+                                <td class="action-column">
+                                    <div class="action-group">
+                                        <a href="{{ route('schedules.edit', $schedule) }}" class="button-edit">Ubah</a>
                                         <form action="{{ route('schedules.destroy', $schedule) }}" method="POST"
                                             data-confirm="Yakin ingin menghapus jadwal ini?">
                                             @csrf
                                             @method('DELETE')
-                                            <button type="submit" class="tombol-hapus">Hapus</button>
+                                            <button type="submit" class="button-delete">Hapus</button>
                                         </form>
                                     </div>
                                 </td>

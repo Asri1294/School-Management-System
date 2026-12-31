@@ -7,16 +7,16 @@
         $terpilih = $errors->any() ? old('subjects', []) : $teacher->subjects->pluck('id')->all();
     @endphp
 
-    <div class="temp-card kartu-form">
-        <h1 class="judul-halaman">Ubah Guru</h1>
-        <p class="catatan-form"><span class="form-wajib">*</span> wajib diisi</p>
+    <div class="temp-card form-card">
+        <h1 class="page-title">Ubah Guru</h1>
+        <p class="form-note"><span class="required-mark">*</span> wajib diisi</p>
 
         <form action="{{ route('teachers.update', $teacher) }}" method="POST">
             @csrf
             @method('PUT')
 
-            <div class="form-baris">
-                <label for="full_name">Nama Lengkap <span class="form-wajib">*</span></label>
+            <div class="form-row">
+                <label for="full_name">Nama Lengkap <span class="required-mark">*</span></label>
                 <input type="text" id="full_name" name="full_name" class="form-input"
                     value="{{ old('full_name', $teacher->full_name) }}" placeholder="Ketik nama lengkap guru" autocomplete="off" autofocus>
                 @error('full_name')
@@ -24,8 +24,8 @@
                 @enderror
             </div>
 
-            <div class="form-dua-kolom">
-                <div class="form-baris">
+            <div class="form-two-columns">
+                <div class="form-row">
                     <label for="nip">NIP</label>
                     <input type="text" id="nip" name="nip" class="form-input"
                         value="{{ old('nip', $teacher->nip) }}" placeholder="Kosongkan jika honorer" maxlength="20" autocomplete="off">
@@ -34,7 +34,7 @@
                     @enderror
                 </div>
 
-                <div class="form-baris">
+                <div class="form-row">
                     <label for="phone">Telepon</label>
                     <input type="text" id="phone" name="phone" class="form-input"
                         value="{{ old('phone', $teacher->phone) }}" placeholder="Nomor telepon" maxlength="20" autocomplete="off">
@@ -45,8 +45,8 @@
             </div>
 
             @if ($teacher->user)
-                <div class="form-baris">
-                    <label for="email">Email <span class="form-wajib">*</span></label>
+                <div class="form-row">
+                    <label for="email">Email <span class="required-mark">*</span></label>
                     <input type="email" id="email" name="email" class="form-input"
                         value="{{ old('email', $teacher->user->email) }}" placeholder="nama@gmail.com" autocomplete="off">
                     @error('email')
@@ -55,9 +55,9 @@
                 </div>
             @endif
 
-            <div class="form-baris">
-                <div class="judul-kelompok">Mata Pelajaran</div>
-                <div class="daftar-centang">
+            <div class="form-row">
+                <div class="group-title">Mata Pelajaran</div>
+                <div class="checkbox-list">
                     @foreach ($subjects as $subject)
                         <label>
                             <input type="checkbox" name="subjects[]" value="{{ $subject->id }}"
@@ -71,9 +71,9 @@
                 @enderror
             </div>
 
-            <div class="form-aksi">
-                <button type="submit" class="tombol-utama">Simpan Perubahan</button>
-                <a href="{{ route('teachers.index') }}" class="tombol-batal">Batal</a>
+            <div class="form-actions">
+                <button type="submit" class="button-primary">Simpan Perubahan</button>
+                <a href="{{ route('teachers.index') }}" class="button-cancel">Batal</a>
             </div>
         </form>
     </div>

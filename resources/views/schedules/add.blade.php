@@ -3,17 +3,17 @@
 @section('title', 'Tambah Jadwal')
 
 @section('content')
-    <div class="temp-card kartu-form">
-        <h1 class="judul-halaman">Tambah Jadwal</h1>
-        <p class="catatan-form"><span class="form-wajib">*</span> wajib diisi</p>
+    <div class="temp-card form-card">
+        <h1 class="page-title">Tambah Jadwal</h1>
+        <p class="form-note"><span class="required-mark">*</span> wajib diisi</p>
 
         <form action="{{ route('schedules.store') }}" method="POST">
             @csrf
             @include('schedules.form')
 
-            <div class="form-aksi">
-                <button type="submit" class="tombol-utama">Simpan</button>
-                <a href="{{ route('schedules.index', ['class' => $schedule->class_id, 'semester' => $schedule->semester]) }}" class="tombol-batal">Batal</a>
+            <div class="form-actions">
+                <button type="submit" class="button-primary">Simpan</button>
+                <a href="{{ route('schedules.index', ['class' => $schedule->class_id, 'semester' => $schedule->semester]) }}" class="button-cancel">Batal</a>
             </div>
         </form>
     </div>

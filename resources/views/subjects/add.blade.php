@@ -3,15 +3,15 @@
 @section('title', 'Tambah Mata Pelajaran')
 
 @section('content')
-    <div class="temp-card kartu-form">
-        <h1 class="judul-halaman">Tambah Mata Pelajaran</h1>
-        <p class="catatan-form"><span class="form-wajib">*</span> wajib diisi</p>
+    <div class="temp-card form-card">
+        <h1 class="page-title">Tambah Mata Pelajaran</h1>
+        <p class="form-note"><span class="required-mark">*</span> wajib diisi</p>
 
         <form action="{{ route('subjects.store') }}" method="POST">
             @csrf
 
-            <div class="form-baris">
-                <label for="code">Kode <span class="form-wajib">*</span></label>
+            <div class="form-row">
+                <label for="code">Kode <span class="required-mark">*</span></label>
                 <input type="text" id="code" name="code" class="form-input"
                     value="{{ old('code') }}" placeholder="Contoh: MTK" maxlength="20" autocomplete="off" autofocus>
                 @error('code')
@@ -19,8 +19,8 @@
                 @enderror
             </div>
 
-            <div class="form-baris">
-                <label for="name">Nama Mata Pelajaran <span class="form-wajib">*</span></label>
+            <div class="form-row">
+                <label for="name">Nama Mata Pelajaran <span class="required-mark">*</span></label>
                 <input type="text" id="name" name="name" class="form-input"
                     value="{{ old('name') }}" placeholder="Contoh: Matematika" autocomplete="off">
                 @error('name')
@@ -28,9 +28,9 @@
                 @enderror
             </div>
 
-            <div class="form-aksi">
-                <button type="submit" class="tombol-utama">Simpan</button>
-                <a href="{{ route('subjects.index') }}" class="tombol-batal">Batal</a>
+            <div class="form-actions">
+                <button type="submit" class="button-primary">Simpan</button>
+                <a href="{{ route('subjects.index') }}" class="button-cancel">Batal</a>
             </div>
         </form>
     </div>

@@ -3,21 +3,21 @@
 @section('title', 'Daftar Kelas')
 
 @section('content')
-    <div class="temp-card kartu-sedang">
-        <h1 class="judul-halaman">Daftar Kelas</h1>
-        <p class="info-cetak">
+    <div class="temp-card card-medium">
+        <h1 class="page-title">Daftar Kelas</h1>
+        <p class="print-info">
             Sistem Manajemen Sekolah<br>
             {{ request('year') ? 'Tahun ajaran ' . request('year') : 'Semua tahun ajaran' }}
             - Dicetak {{ now('Asia/Makassar')->translatedFormat('j F Y') }}
         </p>
         @if (session('success'))
-            <div class="pesan-sukses">{{ session('success') }}</div>
+            <div class="alert-success">{{ session('success') }}</div>
         @endif
         @if (session('error'))
-            <div class="pesan-galat">{{ session('error') }}</div>
+            <div class="alert-error">{{ session('error') }}</div>
         @endif
 
-        <form method="GET" action="{{ route('classes.index') }}" class="bar-saring">
+        <form method="GET" action="{{ route('classes.index') }}" class="filter-bar">
             <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari nama kelas" autofocus>
             @include('partials.search-button', ['url' => route('classes.index')])
                 <select name="year" onchange="this.form.submit()">
@@ -27,26 +27,26 @@
                 @endforeach
             </select>
         </form>
-        <div class="bar-alat">
-            <span class="total-data">Total: {{ number_format($classes->count(), 0, ',', '.') }} kelas</span>
-            <div class="aksi-grup">
-                <button type="button" class="tombol-batal tombol-cetak" onclick="window.print()">Cetak</button>
+        <div class="toolbar">
+            <span class="total-count">Total: {{ number_format($classes->count(), 0, ',', '.') }} kelas</span>
+            <div class="action-group">
+                <button type="button" class="button-cancel button-print" onclick="window.print()">Cetak</button>
                 @if (auth()->user()->role === 'admin')
-                    <a href="{{ route('classes.create') }}" class="tombol-tambah">+ Tambah Kelas</a>
+                    <a href="{{ route('classes.create') }}" class="button-add">+ Tambah Kelas</a>
                 @endif
             </div>
         </div>
 
-        <div class="tabel-bungkus">
-            <table class="tabel-data">
+        <div class="table-wrapper">
+            <table class="data-table">
                 <thead>
                     <tr>
                         <th>No</th>
                         <th>Nama Kelas</th>
                         <th>Tahun Ajaran</th>
-                        <th class="angka">Jumlah Siswa</th>
+                        <th class="number">Jumlah Siswa</th>
                         @if (auth()->user()->role === 'admin')
-                            <th class="kolom-aksi">Aksi</th>
+                            <th class="action-column">Aksi</th>
                         @endif
                     </tr>
                 </thead>
@@ -56,16 +56,16 @@
                             <td>{{ $loop->iteration }}</td>
                             <td>{{ $class->name }}</td>
                             <td>{{ $class->academic_year }}</td>
-                            <td class="angka">{{ number_format($class->student_count, 0, ',', '.') }}</td>
+                            <td class="number">{{ number_format($class->student_count, 0, ',', '.') }}</td>
                             @if (auth()->user()->role === 'admin')
-                                <td class="kolom-aksi">
-                                    <div class="aksi-grup">
-                                        <a href="{{ route('classes.edit', $class) }}" class="tombol-ubah">Ubah</a>
+                                <td class="action-column">
+                                    <div class="action-group">
+                                        <a href="{{ route('classes.edit', $class) }}" class="button-edit">Ubah</a>
                                         <form action="{{ route('classes.destroy', $class->id) }}" method="POST"
                                             data-confirm="Yakin ingin menghapus kelas ini?">
                                             @csrf
                                             @method('DELETE')
-                                            <button type="submit" class="tombol-hapus">Hapus</button>
+                                            <button type="submit" class="button-delete">Hapus</button>
                                         </form>
                                     </div>
                                 </td>

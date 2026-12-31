@@ -3,16 +3,16 @@
 @section('title', 'Tambah Siswa')
 
 @section('content')
-    <div class="temp-card kartu-form">
-        <h1 class="judul-halaman">Tambah Siswa</h1>
-        <p class="catatan-form"><span class="form-wajib">*</span> wajib diisi</p>
+    <div class="temp-card form-card">
+        <h1 class="page-title">Tambah Siswa</h1>
+        <p class="form-note"><span class="required-mark">*</span> wajib diisi</p>
 
         <form action="{{ route('students.store') }}" method="POST">
             @csrf
 
-            <div class="form-dua-kolom">
-            <div class="form-baris">
-                <label for="nis">NIS <span class="form-wajib">*</span></label>
+            <div class="form-two-columns">
+            <div class="form-row">
+                <label for="nis">NIS <span class="required-mark">*</span></label>
                 <input type="text" id="nis" name="nis" class="form-input"
                     value="{{ old('nis') }}" placeholder="Contoh: 2601" maxlength="4" autofocus>
                 @error('nis')
@@ -20,8 +20,8 @@
                 @enderror
             </div>
 
-            <div class="form-baris">
-                <label for="class_id">Kelas <span class="form-wajib">*</span></label>
+            <div class="form-row">
+                <label for="class_id">Kelas <span class="required-mark">*</span></label>
                 <select id="class_id" name="class_id" class="form-input">
                     <option value="">-- Pilih kelas --</option>
                     @foreach ($classes as $class)
@@ -36,8 +36,8 @@
             </div>
             </div>
 
-            <div class="form-baris">
-                <label for="full_name">Nama Lengkap <span class="form-wajib">*</span></label>
+            <div class="form-row">
+                <label for="full_name">Nama Lengkap <span class="required-mark">*</span></label>
                 <input type="text" id="full_name" name="full_name" class="form-input"
                     value="{{ old('full_name') }}" placeholder="Ketik nama lengkap siswa">
                 @error('full_name')
@@ -45,18 +45,18 @@
                 @enderror
             </div>
 
-            <div class="form-baris">
+            <div class="form-row">
                 <label for="date_of_birth">Tanggal Lahir</label>
-                <input type="text" id="date_of_birth" name="date_of_birth" class="form-input pilih-tanggal" placeholder="Pilih tanggal lahir"
+                <input type="text" id="date_of_birth" name="date_of_birth" class="form-input date-picker" placeholder="Pilih tanggal lahir"
                     value="{{ old('date_of_birth') }}">
                 @error('date_of_birth')
                     <div class="form-error">{{ $message }}</div>
                 @enderror
             </div>
 
-            <div class="form-aksi">
-                <button type="submit" class="tombol-utama">Simpan</button>
-                <a href="{{ route('students.index') }}" class="tombol-batal">Batal</a>
+            <div class="form-actions">
+                <button type="submit" class="button-primary">Simpan</button>
+                <a href="{{ route('students.index') }}" class="button-cancel">Batal</a>
             </div>
         </form>
     </div>
@@ -64,7 +64,7 @@
     <script src="{{ asset('js/flatpickr.min.js') }}"></script>
     <script src="{{ asset('js/flatpickr-id.js') }}"></script>
     <script>
-        flatpickr('.pilih-tanggal', {
+        flatpickr('.date-picker', {
             locale: 'id',
             dateFormat: 'Y-m-d',
             altInput: true,

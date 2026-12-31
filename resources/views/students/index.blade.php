@@ -4,28 +4,28 @@
 
 @section('content')
     <div class="temp-card">
-        <h1 class="judul-halaman">Daftar Siswa</h1>
+        <h1 class="page-title">Daftar Siswa</h1>
         @php $selectedClass = $classes->firstWhere('id', request('class')); @endphp
-        <p class="info-cetak">
+        <p class="print-info">
             Sistem Manajemen Sekolah<br>
             {{ $selectedClass ? $selectedClass->name . ' (' . $selectedClass->academic_year . ')' : 'Semua kelas' }}
             - Dicetak {{ now('Asia/Makassar')->translatedFormat('j F Y') }}
         </p>
         @if (session('success'))
-            <div class="pesan-sukses">{{ session('success') }}</div>
+            <div class="alert-success">{{ session('success') }}</div>
         @endif
 
-        <form method="GET" action="{{ route('students.index') }}" class="bar-saring">
+        <form method="GET" action="{{ route('students.index') }}" class="filter-bar">
             <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari nama atau NIS" autofocus>
 
-            <button type="submit" class="tombol-ikon" title="Cari" aria-label="Cari">
+            <button type="submit" class="icon-button" title="Cari" aria-label="Cari">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
                     <circle cx="11" cy="11" r="7"></circle>
                     <line x1="16.5" y1="16.5" x2="21" y2="21"></line>
                 </svg>
             </button>
 
-            <a href="{{ route('students.index') }}" class="tombol-ikon tombol-reset" title="Atur ulang" aria-label="Atur ulang">
+            <a href="{{ route('students.index') }}" class="icon-button button-reset" title="Atur ulang" aria-label="Atur ulang">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
                     <line x1="6" y1="6" x2="18" y2="18"></line>
                     <line x1="18" y1="6" x2="6" y2="18"></line>
@@ -55,19 +55,19 @@
                 <option value="oldest" @selected(request('sort') === 'oldest')>Terlama</option>
             </select>
         </form>
-        <div class="bar-alat">
-            <span class="total-data">Total: {{ number_format($students->count(), 0, ',', '.') }} siswa</span>
+        <div class="toolbar">
+            <span class="total-count">Total: {{ number_format($students->count(), 0, ',', '.') }} siswa</span>
 
-            <div class="aksi-grup">
-                <button type="button" class="tombol-batal tombol-cetak" onclick="window.print()">Cetak</button>
+            <div class="action-group">
+                <button type="button" class="button-cancel button-print" onclick="window.print()">Cetak</button>
                 @if (auth()->user()->role === 'admin')
-                    <a href="{{ route('students.create') }}" class="tombol-tambah">+ Tambah Siswa</a>
+                    <a href="{{ route('students.create') }}" class="button-add">+ Tambah Siswa</a>
                 @endif
             </div>
         </div>
 
-        <div class="tabel-bungkus">
-            <table class="tabel-data">
+        <div class="table-wrapper">
+            <table class="data-table">
                 <thead>
                     <tr>
                         <th>No</th>
@@ -77,7 +77,7 @@
                         <th>Tanggal Lahir</th>
                         <th>Status</th>
                     @if (auth()->user()->role === 'admin')
-                        <th class="kolom-aksi">Aksi</th>
+                        <th class="action-column">Aksi</th>
                     @endif
                     </tr>
                 </thead>
@@ -90,19 +90,19 @@
                             <td>{{ $student->class_name }}</td>
                             <td>{{ $student->date_of_birth?->translatedFormat('j M Y') }}</td>
                             <td>
-                                <span class="lencana {{ $student->status === 'active' ? 'lencana-aktif' : 'lencana-pindah' }}">
+                                <span class="badge {{ $student->status === 'active' ? 'badge-active' : 'badge-transferred' }}">
                                     {{ $student->status === 'active' ? 'Aktif' : 'Pindah' }}
                                 </span>
                             </td>
                             @if (auth()->user()->role === 'admin')
-                                <td class="kolom-aksi">
-                                    <div class="aksi-grup">
-                                        <a href="{{ route('students.edit', $student) }}" class="tombol-ubah">Ubah</a>
+                                <td class="action-column">
+                                    <div class="action-group">
+                                        <a href="{{ route('students.edit', $student) }}" class="button-edit">Ubah</a>
                                         <form action="{{ route('students.destroy', $student->id) }}" method="POST"
                                             data-confirm="Yakin ingin menghapus data siswa {{ $student->full_name }}?">
                                             @csrf
                                             @method('DELETE')
-                                            <button type="submit" class="tombol-hapus">Hapus</button>
+                                            <button type="submit" class="button-delete">Hapus</button>
                                         </form>
                                     </div>
                                 </td>

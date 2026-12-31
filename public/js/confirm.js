@@ -21,9 +21,9 @@ document.getElementById('confirm-yes').addEventListener('click', function () {
 });
 
 // Pesan sukses hilang saat diklik atau setelah 7 detik
-document.querySelectorAll('.pesan-sukses').forEach(function (message) {
+document.querySelectorAll('.alert-success').forEach(function (message) {
     function dismiss() {
-        message.classList.add('hilang');
+        message.classList.add('is-hidden');
         setTimeout(function () { message.remove(); }, 400);
     }
     message.addEventListener('click', dismiss);

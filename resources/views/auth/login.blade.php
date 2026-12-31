@@ -8,9 +8,9 @@
     <link rel="stylesheet" href="{{ asset('css/main-style.css') }}">
 </head>
 <body class="login-page">
-    <div class="login-bingkai">
-    <div class="login-samping">
-        <div class="hiasan" aria-hidden="true">
+    <div class="login-frame">
+    <div class="login-side">
+        <div class="decoration" aria-hidden="true">
             <span>✏️</span><span>📚</span><span>⭐</span><span>ABC</span>
             <span>123</span><span>🎒</span><span>📐</span><span>🎨</span>
         </div>
