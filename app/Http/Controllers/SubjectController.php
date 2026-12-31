@@ -11,7 +11,7 @@ class SubjectController extends Controller
 {
     public function index(Request $request)
     {
-        $cari = trim((string) $request->query('cari'));
+        $search = trim((string) $request->query('search'));
 
         $query = Subject::where('archived', 0)
             ->with(['teachers' => function ($query) {
@@ -19,16 +19,16 @@ class SubjectController extends Controller
                     ->orderBy('tbl_teachers.full_name');
             }]);
 
-        if ($cari !== '') {
-            $query->where(function ($q) use ($cari) {
-                $q->where('code', 'like', "%{$cari}%")
-                    ->orWhere('name', 'like', "%{$cari}%");
+        if ($search !== '') {
+            $query->where(function ($q) use ($search) {
+                $q->where('code', 'like', "%{$search}%")
+                    ->orWhere('name', 'like', "%{$search}%");
             });
         }
 
-        match ($request->query('urut')) {
+        match ($request->query('sort')) {
             'za' => $query->orderByDesc('name'),
-            'kode' => $query->orderBy('code'),
+            'code' => $query->orderBy('code'),
             default => $query->orderBy('name'),
         };
 

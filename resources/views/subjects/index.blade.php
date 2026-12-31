@@ -17,12 +17,12 @@
         @endif
 
         <form method="GET" action="{{ route('subjects.index') }}" class="bar-saring">
-            <input type="text" name="cari" value="{{ request('cari') }}" placeholder="Cari kode atau nama" autofocus>
+            <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari kode atau nama" autofocus>
             @include('partials.search-button', ['url' => route('subjects.index')])
-            <select name="urut" onchange="this.form.submit()">
+            <select name="sort" onchange="this.form.submit()">
                 <option value="">Urutkan</option>
-                <option value="za" @selected(request('urut') === 'za')>Nama Z-A</option>
-                <option value="kode" @selected(request('urut') === 'kode')>Urut kode</option>
+                <option value="za" @selected(request('sort') === 'za')>Nama Z-A</option>
+                <option value="code" @selected(request('sort') === 'code')>Urut kode</option>
             </select>
         </form>
         <div class="bar-alat">

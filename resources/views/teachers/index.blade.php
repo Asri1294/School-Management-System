@@ -1,10 +1,10 @@
 @extends('layouts.app')
 
-@section('title', 'Guru')
+@section('title', 'Daftar Guru')
 
 @section('content')
     <div class="temp-card">
-        <h1 class="judul-halaman">Data Guru</h1>
+        <h1 class="judul-halaman">Daftar Guru</h1>
         <p class="info-cetak">
             Sistem Manajemen Sekolah<br>
             Dicetak {{ now('Asia/Makassar')->translatedFormat('j F Y') }}
@@ -14,11 +14,11 @@
         @endif
 
         <form method="GET" action="{{ route('teachers.index') }}" class="bar-saring">
-            <input type="text" name="cari" value="{{ request('cari') }}" placeholder="Cari nama atau NIP" autofocus>
+            <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari nama atau NIP" autofocus>
             @include('partials.search-button', ['url' => route('teachers.index')])
-            <select name="urut" onchange="this.form.submit()">
+            <select name="sort" onchange="this.form.submit()">
                 <option value="">Urutkan</option>
-                <option value="za" @selected(request('urut') === 'za')>Nama Z-A</option>
+                <option value="za" @selected(request('sort') === 'za')>Nama Z-A</option>
             </select>
         </form>
         <div class="bar-alat">

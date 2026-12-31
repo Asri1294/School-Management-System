@@ -13,8 +13,8 @@ class ClassController extends Controller
 {
     public function index(Request $request)
     {
-        $cari = trim((string) $request->query('cari'));
-        $tahun = $request->query('tahun');
+        $search = trim((string) $request->query('search'));
+        $year = $request->query('year');
 
         $query = SchoolClass::leftJoin('tbl_students', function ($join) {
                 $join->on('tbl_classes.id', '=', 'tbl_students.class_id')
@@ -31,21 +31,21 @@ class ClassController extends Controller
                 'tbl_classes.updated_at'
             );
 
-        if ($cari !== '') {
-            $query->where('tbl_classes.name', 'like', "%{$cari}%");
+        if ($search !== '') {
+            $query->where('tbl_classes.name', 'like', "%{$search}%");
         }
 
-        if ($tahun) {
-            $query->where('tbl_classes.academic_year', $tahun);
+        if ($year) {
+            $query->where('tbl_classes.academic_year', $year);
         }
 
         $classes = $query->orderBy('tbl_classes.name')->get();
-        $daftarTahun = SchoolClass::where('archived', 0)
+        $academicYears = SchoolClass::where('archived', 0)
             ->distinct()
             ->orderByDesc('academic_year')
             ->pluck('academic_year');
 
-        return view('classes.index', compact('classes', 'daftarTahun'));
+        return view('classes.index', compact('classes', 'academicYears'));
     }
 
     public function create()

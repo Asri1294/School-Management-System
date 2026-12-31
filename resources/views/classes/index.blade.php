@@ -7,7 +7,7 @@
         <h1 class="judul-halaman">Daftar Kelas</h1>
         <p class="info-cetak">
             Sistem Manajemen Sekolah<br>
-            {{ request('tahun') ? 'Tahun ajaran ' . request('tahun') : 'Semua tahun ajaran' }}
+            {{ request('year') ? 'Tahun ajaran ' . request('year') : 'Semua tahun ajaran' }}
             - Dicetak {{ now('Asia/Makassar')->translatedFormat('j F Y') }}
         </p>
         @if (session('success'))
@@ -18,12 +18,12 @@
         @endif
 
         <form method="GET" action="{{ route('classes.index') }}" class="bar-saring">
-            <input type="text" name="cari" value="{{ request('cari') }}" placeholder="Cari nama kelas" autofocus>
+            <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari nama kelas" autofocus>
             @include('partials.search-button', ['url' => route('classes.index')])
-            <select name="tahun" onchange="this.form.submit()">
+                <select name="year" onchange="this.form.submit()">
                 <option value="">Tahun ajaran</option>
-                @foreach ($daftarTahun as $tahun)
-                    <option value="{{ $tahun }}" @selected(request('tahun') === $tahun)>{{ $tahun }}</option>
+                @foreach ($academicYears as $year)
+                    <option value="{{ $year }}" @selected(request('year') === $year)>{{ $year }}</option>
                 @endforeach
             </select>
         </form>
