@@ -91,22 +91,22 @@ class SubjectController extends Controller
 
     public function destroy(Subject $subject)
     {
-        $jumlahGuru = $subject->teachers()
+        $teacherCount = $subject->teachers()
             ->where('tbl_teachers.archived', 0)
             ->count();
 
-        if ($jumlahGuru > 0) {
+        if ($teacherCount > 0) {
             return redirect()->route('subjects.index')
-                ->with('error', "Mata pelajaran tidak bisa dihapus karena masih dipakai {$jumlahGuru} guru.");
+                ->with('error', "Mata pelajaran tidak bisa dihapus karena masih dipakai {$teacherCount} guru.");
         }
 
-        $jumlahJadwal = Schedule::where('subject_id', $subject->id)
+        $scheduleCount = Schedule::where('subject_id', $subject->id)
             ->where('archived', 0)
             ->count();
 
-        if ($jumlahJadwal > 0) {
+        if ($scheduleCount > 0) {
             return redirect()->route('subjects.index')
-                ->with('error', "Mata pelajaran tidak bisa dihapus karena masih ada di {$jumlahJadwal} jadwal.");
+                ->with('error', "Mata pelajaran tidak bisa dihapus karena masih ada di {$scheduleCount} jadwal.");
         }
         
         $subject->update(['archived' => true]);

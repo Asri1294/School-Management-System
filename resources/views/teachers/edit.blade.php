@@ -4,7 +4,7 @@
 
 @section('content')
     @php
-        $terpilih = $errors->any() ? old('subjects', []) : $teacher->subjects->pluck('id')->all();
+        $selectedSubjects = $errors->any() ? old('subjects', []) : $teacher->subjects->pluck('id')->all();
     @endphp
 
     <div class="temp-card form-card">
@@ -61,7 +61,7 @@
                     @foreach ($subjects as $subject)
                         <label>
                             <input type="checkbox" name="subjects[]" value="{{ $subject->id }}"
-                                {{ in_array($subject->id, $terpilih) ? 'checked' : '' }}>
+                                {{ in_array($subject->id, $selectedSubjects) ? 'checked' : '' }}>
                             {{ $subject->name }}
                         </label>
                     @endforeach

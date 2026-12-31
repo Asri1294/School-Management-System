@@ -106,22 +106,22 @@ class ClassController extends Controller
 
     public function destroy(SchoolClass $schoolClass)
     {
-        $jumlahSiswa = Student::where('class_id', $schoolClass->id)
+        $studentCount = Student::where('class_id', $schoolClass->id)
             ->where('archived', 0)
             ->count();
 
-        if ($jumlahSiswa > 0) {
+        if ($studentCount > 0) {
             return redirect()->route('classes.index')
-                ->with('error', "Kelas tidak bisa dihapus karena masih memiliki {$jumlahSiswa} siswa.");
+                ->with('error', "Kelas tidak bisa dihapus karena masih memiliki {$studentCount} siswa.");
         }
 
-        $jumlahJadwal = Schedule::where('class_id', $schoolClass->id)
+        $scheduleCount = Schedule::where('class_id', $schoolClass->id)
             ->where('archived', 0)
             ->count();
 
-        if ($jumlahJadwal > 0) {
+        if ($scheduleCount > 0) {
             return redirect()->route('classes.index')
-                ->with('error', "Kelas tidak bisa dihapus karena masih memiliki {$jumlahJadwal} jadwal.");
+                ->with('error', "Kelas tidak bisa dihapus karena masih memiliki {$scheduleCount} jadwal.");
         }
 
         $schoolClass->update(['archived' => true]);
