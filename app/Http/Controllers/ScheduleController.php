@@ -16,7 +16,7 @@ class ScheduleController extends Controller
     public function index(Request $request)
     {
         $classes = SchoolClass::where('archived', 0)->orderBy('name')->get();
-        $classId = (int) $request->query('kelas', $classes->first()?->id);
+        $classId = (int) $request->query('class', $classes->first()?->id);
         $latestSemester = Schedule::where('archived', 0)->max('semester') ?? 1;
         $semester = (int) $request->query('semester', $latestSemester);
 
@@ -36,7 +36,7 @@ class ScheduleController extends Controller
     public function create(Request $request)
     {
         $schedule = new Schedule([
-            'class_id' => $request->query('kelas'),
+            'class_id' => $request->query('class'),
             'semester' => $request->query('semester', 1),
         ]);
 
@@ -88,7 +88,7 @@ class ScheduleController extends Controller
     private function redirectToIndex(Schedule $schedule, string $message)
     {
         return redirect()->route('schedules.index', [
-            'kelas' => $schedule->class_id,
+            'class' => $schedule->class_id,
             'semester' => $schedule->semester,
         ])->with('success', $message);
     }

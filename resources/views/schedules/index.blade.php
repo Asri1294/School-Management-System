@@ -26,7 +26,7 @@
         <div class="bar-alat">
             <span class="total-data">Total: {{ number_format($schedules->count(), 0, ',', '.') }} jadwal</span>
             @if (auth()->user()->role === 'admin')
-                <a href="{{ route('schedules.create', ['kelas' => $classId, 'semester' => $semester]) }}" class="tombol-tambah">+ Tambah Jadwal</a>
+                <a href="{{ route('schedules.create', ['class' => $classId, 'semester' => $semester]) }}" class="tombol-tambah">+ Tambah Jadwal</a>
             @endif
         </div>
 

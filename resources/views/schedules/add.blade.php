@@ -13,7 +13,7 @@
 
             <div class="form-aksi">
                 <button type="submit" class="tombol-utama">Simpan</button>
-                <a href="{{ route('schedules.index', ['kelas' => $schedule->class_id, 'semester' => $schedule->semester]) }}" class="tombol-batal">Batal</a>
+                <a href="{{ route('schedules.index', ['class' => $schedule->class_id, 'semester' => $schedule->semester]) }}" class="tombol-batal">Batal</a>
             </div>
         </form>
     </div>
