@@ -19,7 +19,7 @@
             <div class="form-baris">
                 <label for="photo">Foto Profil</label>
                 @if ($user->photo)
-                    <img src="{{ asset('uploads/profil/' . $user->photo) }}" alt="Foto profil" class="foto-besar">
+                    <img src="{{ asset('uploads/profiles/' . $user->photo) }}" alt="Foto profil" class="foto-besar">
                 @endif
                 <input type="file" id="photo" name="photo" class="form-input" accept=".jpg,.jpeg,.png">
                 @error('photo') <div class="form-error">{{ $message }}</div> @enderror

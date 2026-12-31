@@ -102,7 +102,7 @@
             </div>
             <a href="{{ route('profile.edit') }}" class="ikon-tombol" title="Profil Saya">
                 @if (auth()->user()->photo)
-                    <img src="{{ asset('uploads/profil/' . auth()->user()->photo) }}" alt="Foto profil" class="foto-kecil">
+                    <img src="{{ asset('uploads/profiles/' . auth()->user()->photo) }}" alt="Foto profil" class="foto-kecil">
                 @else
                     <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <circle cx="12" cy="8" r="4"/>

@@ -46,10 +46,10 @@ class ProfileController extends Controller
             $file = $request->file('photo');
             $originalName = Str::slug(pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME));
             $newName = now()->format('YmdHis') . '-' . $originalName . '.' . $file->extension();
-            $file->move(public_path('uploads/profil'), $newName);
+            $file->move(public_path('uploads/profiles'), $newName);
 
         if ($user->photo) {
-                File::delete(public_path('uploads/profil/' . $user->photo));
+                File::delete(public_path('uploads/profiles/' . $user->photo));
             }
 
             $user->photo = $newName;
