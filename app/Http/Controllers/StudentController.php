@@ -12,36 +12,36 @@ class StudentController extends Controller
 {
     public function index(Request $request)
     {
-        $cari = trim((string) $request->query('cari'));
-        $kelas = $request->query('kelas');
+        $search = trim((string) $request->query('search'));
+        $classFilter = $request->query('class');
         $status = $request->query('status');
-        $urut = $request->query('urut');
+        $sort = $request->query('sort');
 
         $query = Student::join('tbl_classes', 'tbl_students.class_id', '=', 'tbl_classes.id')
             ->where('tbl_students.archived', 0)
             ->select('tbl_students.*', 'tbl_classes.name as class_name');
 
-        if ($cari !== '') {
-            $query->where(function ($q) use ($cari) {
-                $q->where('tbl_students.full_name', 'like', "%{$cari}%")
-                    ->orWhere('tbl_students.nis', 'like', "%{$cari}%");
+        if ($search !== '') {
+            $query->where(function ($q) use ($search) {
+                $q->where('tbl_students.full_name', 'like', "%{$search}%")
+                    ->orWhere('tbl_students.nis', 'like', "%{$search}%");
             });
         }
 
-        if ($kelas) {
-            $query->where('tbl_students.class_id', $kelas);
+        if ($classFilter) {
+            $query->where('tbl_students.class_id', $classFilter);
         }
 
         if ($status) {
             $query->where('tbl_students.status', $status);
         }
 
-        match ($urut) {
+        match ($sort) {
             'az' => $query->orderBy('tbl_students.full_name'),
             'za' => $query->orderByDesc('tbl_students.full_name'),
-            'terbaru' => $query->orderByDesc('tbl_students.id'),
-            'terlama' => $query->orderBy('tbl_students.id'),
-            'kelas_turun' => $query->orderByDesc('tbl_classes.name')->orderBy('tbl_students.full_name'),
+            'newest' => $query->orderByDesc('tbl_students.id'),
+            'oldest' => $query->orderBy('tbl_students.id'),
+            'class_desc' => $query->orderByDesc('tbl_classes.name')->orderBy('tbl_students.full_name'),
             default => $query->orderBy('tbl_classes.name')->orderBy('tbl_students.full_name'),
         };
 

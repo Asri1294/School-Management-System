@@ -5,10 +5,10 @@
 @section('content')
     <div class="temp-card">
         <h1 class="judul-halaman">Daftar Siswa</h1>
-        @php $kelasDipilih = $classes->firstWhere('id', request('kelas')); @endphp
+        @php $selectedClass = $classes->firstWhere('id', request('class')); @endphp
         <p class="info-cetak">
             Sistem Manajemen Sekolah<br>
-            {{ $kelasDipilih ? $kelasDipilih->name . ' (' . $kelasDipilih->academic_year . ')' : 'Semua kelas' }}
+            {{ $selectedClass ? $selectedClass->name . ' (' . $selectedClass->academic_year . ')' : 'Semua kelas' }}
             - Dicetak {{ now('Asia/Makassar')->translatedFormat('j F Y') }}
         </p>
         @if (session('success'))
@@ -16,7 +16,7 @@
         @endif
 
         <form method="GET" action="{{ route('students.index') }}" class="bar-saring">
-            <input type="text" name="cari" value="{{ request('cari') }}" placeholder="Cari nama atau NIS" autofocus>
+            <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari nama atau NIS" autofocus>
 
             <button type="submit" class="tombol-ikon" title="Cari" aria-label="Cari">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
@@ -32,10 +32,10 @@
                 </svg>
             </a>
 
-            <select name="kelas" onchange="this.form.submit()">
+                <select name="class" onchange="this.form.submit()">
                 <option value="">Kelas</option>
                 @foreach ($classes as $class)
-                    <option value="{{ $class->id }}" @selected(request('kelas') == $class->id)>{{ $class->name }}</option>
+                    <option value="{{ $class->id }}" @selected(request('class') == $class->id)>{{ $class->name }}</option>
                 @endforeach
             </select>
 
@@ -45,14 +45,14 @@
                 <option value="transferred" @selected(request('status') === 'transferred')>Pindah</option>
             </select>
 
-            <select name="urut" onchange="this.form.submit()">
+            <select name="sort" onchange="this.form.submit()">
                 <option value="">Urutkan</option>
-                <option value="kelas_naik" @selected(request('urut') === 'kelas_naik')>Kelas 1-6</option>
-                <option value="kelas_turun" @selected(request('urut') === 'kelas_turun')>Kelas 6-1</option>
-                <option value="az" @selected(request('urut') === 'az')>Nama A-Z</option>
-                <option value="za" @selected(request('urut') === 'za')>Nama Z-A</option>
-                <option value="terbaru" @selected(request('urut') === 'terbaru')>Terbaru</option>
-                <option value="terlama" @selected(request('urut') === 'terlama')>Terlama</option>
+                <option value="class_asc" @selected(request('sort') === 'class_asc')>Kelas 1-6</option>
+                <option value="class_desc" @selected(request('sort') === 'class_desc')>Kelas 6-1</option>
+                <option value="az" @selected(request('sort') === 'az')>Nama A-Z</option>
+                <option value="za" @selected(request('sort') === 'za')>Nama Z-A</option>
+                <option value="newest" @selected(request('sort') === 'newest')>Terbaru</option>
+                <option value="oldest" @selected(request('sort') === 'oldest')>Terlama</option>
             </select>
         </form>
         <div class="bar-alat">
