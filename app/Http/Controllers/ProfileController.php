@@ -43,16 +43,16 @@ class ProfileController extends Controller
         }
 
         if ($request->hasFile('photo')) {
-            $berkas = $request->file('photo');
-            $namaAsli = Str::slug(pathinfo($berkas->getClientOriginalName(), PATHINFO_FILENAME));
-            $namaBaru = now()->format('YmdHis') . '-' . $namaAsli . '.' . $berkas->extension();
-            $berkas->move(public_path('uploads/profil'), $namaBaru);
+            $file = $request->file('photo');
+            $originalName = Str::slug(pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME));
+            $newName = now()->format('YmdHis') . '-' . $originalName . '.' . $file->extension();
+            $file->move(public_path('uploads/profil'), $newName);
 
-            if ($user->photo) {
+        if ($user->photo) {
                 File::delete(public_path('uploads/profil/' . $user->photo));
             }
 
-            $user->photo = $namaBaru;
+            $user->photo = $newName;
         }
 
         $user->save();

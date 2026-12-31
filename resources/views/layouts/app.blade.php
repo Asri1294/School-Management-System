@@ -125,31 +125,31 @@
 
         <main class="isi-halaman">
             @php
-                $daftarModul = [
+                $modules = [
                     'students' => 'Siswa',
                     'teachers' => 'Guru',
                     'classes' => 'Kelas',
                     'subjects' => 'Mata Pelajaran',
                     'schedules' => 'Jadwal Pelajaran',
                 ];
-                [$modul, $aksi] = array_pad(explode('.', request()->route()->getName()), 2, null);
+                [$module, $action] = array_pad(explode('.', request()->route()->getName()), 2, null);
             @endphp
 
             <div class="bilah-jejak">
             <nav class="breadcrumb" aria-label="Jejak halaman">
                 <a href="{{ route('dashboard') }}">Dashboard</a>
 
-                @if ($modul === 'profile')
+                @if ($module === 'profile')
                     <span>/</span>
                     <span>Profil Saya</span>
-                @elseif (isset($daftarModul[$modul]))
+                @elseif (isset($modules[$module]))
                     <span>/</span>
-                    @if ($aksi === 'index')
-                        <span>{{ $daftarModul[$modul] }}</span>
+                    @if ($action === 'index')
+                        <span>{{ $modules[$module] }}</span>
                     @else
-                        <a href="{{ route($modul . '.index') }}">{{ $daftarModul[$modul] }}</a>
+                        <a href="{{ route($module . '.index') }}">{{ $modules[$module] }}</a>
                         <span>/</span>
-                        <span>{{ $aksi === 'create' ? 'Tambah' : 'Ubah' }}</span>
+                        <span>{{ $action === 'create' ? 'Tambah' : 'Ubah' }}</span>
                     @endif
                 @endif
             </nav>

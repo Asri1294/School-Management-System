@@ -15,14 +15,14 @@
             <span>123</span><span>🎒</span><span>📐</span><span>🎨</span>
         </div>
         @php
-            $sekarang = now('Asia/Makassar');
-            $jam = $sekarang->hour;
-            $sapaan = $jam < 11 ? 'pagi' : ($jam < 15 ? 'siang' : ($jam < 18 ? 'sore' : 'malam'));
+            $now = now('Asia/Makassar');
+            $hour = $now->hour;
+            $greeting = $hour < 11 ? 'pagi' : ($hour < 15 ? 'siang' : ($hour < 18 ? 'sore' : 'malam'));
         @endphp
         <img src="{{ asset('img/icon-sim-sd.svg') }}" alt="">
-        <h2>Selamat {{ $sapaan }}</h2>
+        <h2>Selamat {{ $greeting }}</h2>
         <p>Sistem Manajemen Sekolah</p>
-        <p>{{ $sekarang->translatedFormat('l, j F Y') }}</p>
+        <p>{{ $now->translatedFormat('l, j F Y') }}</p>
     </div>
     <div class="login-card">
         <h1><img src="{{ asset('img/logo-sim-sd.svg') }}" alt="SIM-SD Sistem Manajemen Sekolah" class="login-logo"></h1>

@@ -13,8 +13,8 @@ class DashboardController extends Controller
     public function index()
     {
         $summary = null;
-        $perKelas = collect();
-        $pengampu = collect();
+        $studentsPerClass = collect();
+        $teachersPerSubject = collect();
 
         if (in_array(auth()->user()->role, ['admin', 'teacher'])) {
             $summary = [
@@ -24,7 +24,7 @@ class DashboardController extends Controller
                 'subjects' => Subject::where('archived', 0)->count(),
             ];
 
-            $perKelas = SchoolClass::leftJoin('tbl_students', function ($join) {
+                $studentsPerClass = SchoolClass::leftJoin('tbl_students', function ($join) {
                 $join->on('tbl_students.class_id', '=', 'tbl_classes.id')
                     ->where('tbl_students.archived', 0);
             })
@@ -36,7 +36,7 @@ class DashboardController extends Controller
                 ->get();
 
             // Hitung guru aktif untuk tiap mapel aktif
-            $pengampu = Subject::where('archived', 0)
+            $teachersPerSubject = Subject::where('archived', 0)
                 ->withCount(['teachers' => function ($query) {
                     $query->where('tbl_teachers.archived', 0);
                 }])
@@ -72,6 +72,6 @@ class DashboardController extends Controller
             }
         }
 
-        return view('dashboard.index', compact('summary', 'student', 'perKelas', 'pengampu', 'schedulesByDay', 'semester'));
+        return view('dashboard.index', compact('summary', 'student', 'studentsPerClass', 'teachersPerSubject', 'schedulesByDay', 'semester'));
     }
 }

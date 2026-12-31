@@ -4,19 +4,19 @@
 
 @section('content')
     @php
-        $pengguna = auth()->user();
-        $labelPeran = ['admin' => 'Admin', 'teacher' => 'Guru', 'student' => 'Siswa'][$pengguna->role] ?? $pengguna->role;
-        $inisial = strtoupper(substr($pengguna->name, 0, 1));
+        $user = auth()->user();
+        $roleLabel = ['admin' => 'Admin', 'teacher' => 'Guru', 'student' => 'Siswa'][$user->role] ?? $user->role;
+        $initial = strtoupper(substr($user->name, 0, 1));
     @endphp
 
     <div class="temp-card dash-kartu-atas">
         <div class="dash-hero">
-            <div class="dash-avatar" aria-hidden="true">{{ $inisial }}</div>
+            <div class="dash-avatar" aria-hidden="true">{{ $initial }}</div>
             <div class="dash-sambutan">
                 <p class="dash-kecil">Dashboard</p>
-                <h1>Selamat datang, <strong>{{ $pengguna->name }}</strong></h1>
+                <h1>Selamat datang, <strong>{{ $user->name }}</strong></h1>
                 <div class="dash-lencana-baris">
-                    <span class="lencana lencana-info">Peran: {{ $labelPeran }}</span>
+                    <span class="lencana lencana-info">Peran: {{ $roleLabel }}</span>
                     @if ($student)
                         <span class="lencana lencana-info">{{ $student->class_name }}</span>
                         <span class="lencana lencana-info">NIS {{ $student->nis }}</span>
@@ -35,10 +35,10 @@
                     ['teachers', 'Guru', '🎓'],
                     ['classes', 'Kelas', '🏫'],
                     ['subjects', 'Mata Pelajaran', '📚'],
-                ] as [$kunci, $label, $ikon])
-                    <a href="{{ route($kunci . '.index') }}" class="stat-card">
-                        <span class="stat-ikon" aria-hidden="true">{{ $ikon }}</span>
-                        <span class="stat-number">{{ number_format($summary[$kunci], 0, ',', '.') }}</span>
+                ] as [$key, $label, $icon])
+                    <a href="{{ route($key . '.index') }}" class="stat-card">
+                        <span class="stat-ikon" aria-hidden="true">{{ $icon }}</span>
+                        <span class="stat-number">{{ number_format($summary[$key], 0, ',', '.') }}</span>
                         <span class="stat-label">{{ $label }}</span>
                     </a>
                 @endforeach
@@ -90,15 +90,15 @@
         <div class="dashboard-bawah dua-kolom">
             <div class="temp-card">
                 <h2>Jumlah Siswa per Kelas</h2>
-                @php $terbanyak = max($perKelas->max('total') ?? 0, 1); @endphp
+                @php $highest = max($studentsPerClass->max('total') ?? 0, 1); @endphp
                 <div class="grafik">
-                    @forelse ($perKelas as $kelas)
-                        <div class="grafik-kolom" title="{{ $kelas->name }}: {{ $kelas->total }} siswa">
+                    @forelse ($studentsPerClass as $schoolClass)
+                        <div class="grafik-kolom" title="{{ $schoolClass->name }}: {{ $schoolClass->total }} siswa">
                             <div class="grafik-jalur">
-                                <strong>{{ number_format($kelas->total, 0, ',', '.') }}</strong>
-                                <div class="grafik-isi" style="height: {{ round($kelas->total / $terbanyak * 150) }}px"></div>
+                                <strong>{{ number_format($schoolClass->total, 0, ',', '.') }}</strong>
+                                <div class="grafik-isi" style="height: {{ round($schoolClass->total / $highest * 150) }}px"></div>
                             </div>
-                            <span>{{ $kelas->name }}</span>
+                            <span>{{ $schoolClass->name }}</span>
                         </div>
                     @empty
                         <p class="note">Belum ada data kelas.</p>
@@ -110,10 +110,10 @@
                 <div class="tabel-pengampu-bungkus">
                     <table class="tabel-pengampu">
                         <tr><th>Mata Pelajaran</th><th class="angka">Jumlah Guru</th></tr>
-                        @forelse ($pengampu as $mapel)
+                        @forelse ($teachersPerSubject as $subject)
                             <tr>
-                                <td>{{ $mapel->name }}</td>
-                                <td class="angka"><span class="pengampu-angka">{{ number_format($mapel->teachers_count, 0, ',', '.') }}</span></td>
+                                <td>{{ $subject->name }}</td>
+                                <td class="angka"><span class="pengampu-angka">{{ number_format($subject->teachers_count, 0, ',', '.') }}</span></td>
                             </tr>
                         @empty
                             <tr><td colspan="2">Belum ada data mata pelajaran.</td></tr>
