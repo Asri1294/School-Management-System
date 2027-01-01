@@ -25,6 +25,7 @@
             <span class="total-count">Total: {{ number_format($teachers->count(), 0, ',', '.') }} guru</span>
             <div class="action-group">
                 <button type="button" class="button-cancel button-print" onclick="window.print()">Cetak</button>
+                <a href="{{ route('teachers.export', request()->query()) }}" class="button-cancel button-print button-export">Ekspor CSV</a>
                 @if (auth()->user()->role === 'admin')
                     <a href="{{ route('teachers.create') }}" class="button-add">+ Tambah Guru</a>
                 @endif

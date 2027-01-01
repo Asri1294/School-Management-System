@@ -28,6 +28,8 @@ if (searchInput) {
 
             document.querySelector('.table-wrapper').innerHTML = newTable.innerHTML;
             document.querySelector('.total-count').textContent = page.querySelector('.total-count').textContent;
+            const exportLink = document.querySelector('.button-export');
+            if (exportLink) exportLink.href = page.querySelector('.button-export').href;
             history.replaceState(null, '', url);
         } catch (error) {
             if (error.name !== 'AbortError') console.error(error);

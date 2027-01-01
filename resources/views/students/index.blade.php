@@ -53,6 +53,7 @@
 
             <div class="action-group">
                 <button type="button" class="button-cancel button-print" onclick="window.print()">Cetak</button>
+                <a href="{{ route('students.export', request()->query()) }}" class="button-cancel button-print button-export">Ekspor CSV</a>
                 @if (auth()->user()->role === 'admin')
                     <a href="{{ route('students.create') }}" class="button-add">+ Tambah Siswa</a>
                 @endif

@@ -33,6 +33,8 @@ Route::middleware(['auth', 'active'])->group(function () {
         Route::get('/classes', [ClassController::class, 'index'])->name('classes.index');
         Route::get('/teachers', [TeacherController::class, 'index'])->name('teachers.index');
         Route::get('/schedules', [ScheduleController::class, 'index'])->name('schedules.index');
+        Route::get('/students/export', [StudentController::class, 'export'])->name('students.export');
+        Route::get('/teachers/export', [TeacherController::class, 'export'])->name('teachers.export');
     });
     Route::middleware('role:admin')->group(function () {
         Route::get('/students/create', [StudentController::class, 'create'])->name('students.create');

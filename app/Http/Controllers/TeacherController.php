@@ -33,6 +33,30 @@ class TeacherController extends Controller
         return view('teachers.index', compact('teachers'));
     }
 
+    public function export(Request $request)
+    {
+        $teachers = $this->index($request)->getData()['teachers'];
+
+        return response()->streamDownload(function () use ($teachers) {
+            $file = fopen('php://output', 'w');
+            fwrite($file, "\xEF\xBB\xBF");
+            fputcsv($file, ['NIP', 'Nama Lengkap', 'Email', 'Telepon', 'Mata Pelajaran'], ',');
+
+            foreach ($teachers as $teacher) {
+                // "\t" membuat Excel membaca angka panjang sebagai teks
+                fputcsv($file, [
+                    $teacher->nip ? "\t" . $teacher->nip : '',
+                    ltrim($teacher->full_name, '=+-@'),
+                    $teacher->email,
+                    $teacher->phone ? "\t" . $teacher->phone : '',
+                    $teacher->subjects->pluck('code')->implode(', '),
+                ], ',');
+            }
+
+            fclose($file);
+        }, 'data-guru-' . now('Asia/Makassar')->format('Ymd-His') . '.csv');
+    }
+
     public function create()
     {
         $subjects = Subject::where('archived', 0)->orderBy('code')->get();

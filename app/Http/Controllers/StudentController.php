@@ -51,6 +51,30 @@ class StudentController extends Controller
         return view('students.index', compact('students', 'classes'));
     }
 
+    public function export(Request $request)
+    {
+        // Pakai daftar yang sama dengan halaman (ikut cari, filter, urutan)
+        $students = $this->index($request)->getData()['students'];
+
+        return response()->streamDownload(function () use ($students) {
+            $file = fopen('php://output', 'w');
+            fwrite($file, "\xEF\xBB\xBF"); // tanda UTF-8 agar Excel membaca huruf dengan benar
+            fputcsv($file, ['NIS', 'Nama Lengkap', 'Kelas', 'Tanggal Lahir', 'Status'], ',');
+
+            foreach ($students as $student) {
+                fputcsv($file, [
+                    $student->nis,
+                    ltrim($student->full_name, '=+-@'), // cegah dianggap rumus
+                    $student->class_name,
+                    $student->date_of_birth?->format('Y-m-d'),
+                    $student->status === 'active' ? 'Aktif' : 'Pindah',
+                ], ',');
+            }
+
+            fclose($file);
+        }, 'data-siswa-' . now('Asia/Makassar')->format('Ymd-His') . '.csv');
+    }
+
     public function create()
     {
         $classes = SchoolClass::where('archived', 0)
