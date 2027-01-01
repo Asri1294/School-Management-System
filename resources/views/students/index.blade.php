@@ -97,12 +97,12 @@
                             @if (auth()->user()->role === 'admin')
                                 <td class="action-column">
                                     <div class="action-group">
-                                        <a href="{{ route('students.edit', $student) }}" class="button-edit">Ubah</a>
+                                        <a href="{{ route('students.edit', $student) }}" class="button-edit" title="Ubah" aria-label="Ubah">@include('partials.icon-edit')</a>
                                         <form action="{{ route('students.destroy', $student->id) }}" method="POST"
                                             data-confirm="Yakin ingin menghapus data siswa {{ $student->full_name }}?">
                                             @csrf
                                             @method('DELETE')
-                                            <button type="submit" class="button-delete">Hapus</button>
+                                            <button type="submit" class="button-delete" title="Hapus" aria-label="Hapus">@include('partials.icon-delete')</button>
                                         </form>
                                     </div>
                                 </td>

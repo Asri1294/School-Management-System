@@ -1005,3 +1005,6 @@
     .schedule-heading .button-print { grid-column: 1; grid-row: 3; justify-self: start; }
 }
 
+/* Ikon tombol ubah dan hapus */
+.button-edit svg, .button-delete svg { display: block; }
+
