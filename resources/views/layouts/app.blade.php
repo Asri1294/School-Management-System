@@ -170,5 +170,6 @@
     <script src="{{ asset('js/clock.js') }}"></script>
     <script src="{{ asset('js/confirm.js') }}"></script>
     <script src="{{ asset('js/menu.js') }}"></script>
+    <script src="{{ asset('js/live-search.js') }}"></script>
 </body>
 </html>
